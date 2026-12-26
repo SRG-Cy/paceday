@@ -1,0 +1,178 @@
+# Paceday
+
+A pay-period budgeting app: one number, "what can I spend today", worked out from your bank balance,
+bills due before payday, goal contributions and debt payments.
+
+## Try it
+
+You need Node.js 20.9 or newer (developed and tested on Node 22) and git.
+
+```
+git clone https://github.com/SRG-Cy/paceday.git
+cd paceday
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 and press "Try it with sample data". Everything is saved in your browser only.
+Exchange rates need an internet connection; offline, the app keeps working in your home currency.
+
+## Open source release checklist
+
+Done:
+
+- The app's sample data (`src/lib/seed/sample.ts`) is original: invented names and figures.
+- The user-facing wording was rewritten in plain, original phrasing, and the product has its own name.
+- Browser storage keys, the backup filename and the CSV header use the Paceday name.
+- The project has its own repository.
+- The unit-test fixture (`tests/fixtures/plannerFixture.ts`) is original, invented data too. It is frozen on purpose: the tests assert exact numbers computed from it, so it does not change when the app's own sample does.
+- The browser checks assert the new sample's numbers ($880 to spend, $80 a day, payday in 11 days).
+
+Still to do before publishing:
+
+1. **Name check.** "Paceday" is free on npm, PyPI, crates.io and RubyGems, and no competing budgeting or payments
+   product was found (the one existing app with that name is a charity fundraising app). Domains and trademark
+   registries have not been checked: search "PaceDay" on the USPTO, EUIPO and WIPO databases and check the domains
+   before you rely on the name.
+2. **Real devices.** Everything was tested in Chromium. Try it on a phone, in Safari and in Firefox, and with a
+   screen reader.
+
+## Status: Phase 3a plus goal pictures and CSV import (accounts and sync still to come)
+
+Working: Overview (safe to spend, daily allowance, quick-add, coming up, balance chart, budgets, goals, latest),
+Spending (search, filter by budget, recategorise, remove), Bills (add, repeat monthly, mark paid, overdue),
+Budgets (limits, +/-, move money, add/delete), Goals (contribute, per-payday, add/delete), Settings, and a
+first-run setup or sample data. Amounts can be shown in USD, EUR or INR with daily exchange rates, and you can
+type your own rate. Data is saved in the browser (localStorage). Payday is processed automatically: income arrives,
+goals and debts are paid from the bank.
+
+Phase 2 added: Debts (payoff dates, interest, which to pay first, a "what if I paid more?" slider, pay now), Reports (6-month
+chart, share of pay kept, month by month with a breakdown, own and owe), a "what if I saved more?" slider on Goals, and
+restore from a JSON backup. The sample data now has five months of history so Reports has something to show.
+
+Phase 3a added: the app installs on a phone or computer and opens with no connection, and bill reminders. Everything the
+app needs (every page, script, style and font) is saved on first visit by a service worker (`public/sw.js`), so it works
+offline; a payment added offline is saved like any other. Bills that are overdue, due today or due within a few days
+(your choice, 0 to 14) show at the top of the Overview, and Paceday can show a system notification once per bill,
+again only if it becomes more urgent. Settings has the reminder options and an install button.
+
+Later added: goal pictures and CSV import. A goal can have a picture (Goals page: add one in the form, or Change and
+Remove picture on an existing goal). The picture is shrunk in the browser to a small JPEG (at most 320 px on the long
+side, about 70,000 characters) and kept inside the saved data, so it travels with a backup. Only JPG, PNG and WebP
+and other ordinary pictures are accepted; SVG is refused because it can carry scripts. Spending has "Import from a
+bank file (CSV)": choose a file, check how the columns were read, see a preview with what will be skipped and why, then
+import. It reads commas, semicolons, tabs and pipes; a byte-order mark; day-first and month-first dates (it asks when
+the file does not settle it); decimal points or commas; separate debit and credit columns or one signed amount; an
+optional budget and currency column; and the app's own export. Money coming in, future dates and payments already in the
+app (same day, name, amount and currency) are skipped. Imported payments are treated as already inside your account
+balance, so the balance does not move (tick the box to take them from it instead). Every import can be undone.
+Limits: 2 MB and 5,000 rows per file.
+
+Not built yet (Phase 3b): accounts and sync across devices (needs a Supabase project), notifications while the app is
+closed (a phone cannot wake a closed web app without a push server).
+
+## The look
+
+"Floating layers": raised cards, sunken fields and a stack of three cards (bank, held back, safe to spend) as the
+Overview hero. It comes in a dark and a light theme; the first visit follows the system setting and the toggle in the
+header remembers the choice (`paceday_theme` in localStorage).
+
+All of it lives in `src/app/globals.css`: the colours and shadows are CSS variables per theme, and the Tailwind `zinc`
+greys are re-tinted there, so changing the look means editing that one file (plus `Nav.tsx` and the hero in
+`src/app/page.tsx` for structure). Chart colours follow the theme through the `.chart` rules there.
+
+## Rules worth knowing
+
+- All engine math is integer minor units (cents/paise) of the home currency.
+- A transaction keeps the amount and currency as typed. Its home-currency value is locked at entry
+  time and is never recomputed when rates change.
+- A payday that is today counts as already received. A bill dated on payday is paid from the new pay.
+- Rates come from Frankfurter, falling back to open.er-api.com. Google Finance has no public API.
+  The providers are written from their public docs and have not been called live yet.
+
+## How it is tested
+
+- `npm test`: unit and property tests (engine, currency, input parsing, reducer, storage). Example-based, plus property-based (fast-check) tests that throw hundreds of random
+  schedules, amounts and rates at the engine and check rules that must always hold.
+- `npm run oracle`: cross-checks 4,000 random payday / pay-period / recurring-bill cases against Python's
+  `dateutil` (needs `python3` with `python-dateutil`).
+- `npm run e2e` (after `npm run build && npm start`): drives the real app in Chromium with mocked exchange rates
+  (`LIVE=1` calls the real providers). `npm run a11y`: axe-core audit of every page, phone and desktop, light and dark.
+  `npm run e2e:extras`: goal pictures and CSV import (real PNG files, 5,000-row files, hostile text, both themes).
+  `npm run e2e:deep`: hostile text, two tabs, 2,000 payments, a 320 px screen, 200% text, full storage, double clicks. `npm run e2e:tz`: "today" across 13 time zone and daylight-saving cases, checked against the time-zone database. `npm run e2e:pwa` (after `npm run build`; it starts and stops its own server): the manifest and icons, the service worker, a real offline run with the server stopped, reminders, notifications and the install button. `npm run e2e:look`: the theme toggle, the phone "More" menu, the hero stack, and that the floating nav never hides the end of a page. All need Playwright.
+- `npm run e2e:statements`: imports every file in `samples/statements/` (the same 62 invented payments written in 11 bank styles: US, UK,
+  Indian lakh grouping, German semicolons and decimal commas, credit card, tab-separated, no header row, month-name dates with
+  parentheses, Revolut-like, Paceday's own export, Mint-like) through the real screen and checks each saved payment (date, name,
+  amount, currency), the total, the untouched balance, Undo and re-importing the same file against an answer key.
+  Regenerate the files with `npx tsx scripts/make-samples.ts`. `npm run e2e:journey`: a first-time user from a blank start, with every
+  figure checked against arithmetic done by hand.
+- `npm run e2e:security`: attacks on the running app. Security headers on every kind of page, files and paths the server must not give out,
+  the policy really blocking fetch, beacon, WebSocket, XHR, image, script, frame, stylesheet, form and `<base>` to another site,
+  clickjacking, 13 kinds of script and markup payloads planted in every name field, in saved data, in backups and in bank files, tampered
+  or hostile saved data and exchange rates, junk files, data leaving the browser (every request is logged and searched for what the
+  tester typed), what the offline cache holds, and service-worker registration from another site. `tests/security.test.ts` adds the same
+  at engine level: slow-pattern (ReDoS) inputs on every parser, `__proto__` keys, deep JSON, hostile numbers, spreadsheet formula
+  injection both ways, and image data URLs.
+- `npm run mutate`: breaks the code in deliberate ways (every one is listed in scripts/mutate.py), one at a time; every one must make the tests fail.
+  Run it on a green suite only.
+- `npm run coverage`, `npm run live-rates` (calls the real rate providers; needs internet).
+
+## Behaviour worth knowing
+
+- An unpaid bill whose date has passed in the current pay period counts against safe-to-spend and shows as overdue.
+  Recording a bill with a past date defaults to "already paid" so it does not.
+- Amounts you type in a form are read in the currency currently shown. Payments keep the currency you typed.
+- Switching your home currency converts everything once at today's rate; payments keep what you typed.
+- Deleting a goal returns what was saved in it to the bank.
+- Two tabs stay in step: a change in one shows in the other.
+- Double-clicking a destructive or "Mark paid" button acts once, because the next row slides under the pointer after the first click.
+- CSV export prefixes text that starts with = + - @ so a spreadsheet cannot run it as a formula. Import removes that guard again, so your own export reads back unchanged.
+- A payment imported from a file is marked "settled": it is already in the balance, so removing it later does not give money back to the balance. Payments typed in are the opposite: removing one refunds the balance.
+- Importing extends where Reports begin to the earliest imported day. Past months then use your current pay amount, like any other past month.
+- A file where spending and income balance out exactly in number (one of each) is read with spending as negative, the usual bank way. The "In the Amount column, spending is" choice in the preview fixes it if that is wrong.
+
+## Security
+
+Paceday has no server, no account and no network calls except two exchange-rate lookups, so the aim is that nothing you type can leave your
+browser and nothing in a file you import can run.
+
+- **Content-Security-Policy** (`next.config.ts`): scripts, styles, images and fonts only from the app itself; the only outside hosts allowed are
+  `api.frankfurter.dev` and `open.er-api.com`; no frames, no plugins, no other `<base>`, no form posts elsewhere, and the app cannot be shown inside
+  another page. Also: `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, a locked-down `Permissions-Policy`, and no `X-Powered-By`.
+  The policy allows inline scripts, because Next.js's start-up code needs them, so it limits where data can go rather than stopping every injected
+  script. Everything typed or imported is shown as plain text (no `dangerouslySetInnerHTML` except the fixed theme script).
+- **Bank files** are read as text (UTF-8, UTF-16 or Windows-1252). Binary files are refused. Names lose control characters, zero-width
+  characters and text-direction overrides. The reducer re-checks every imported item and refuses one that could make the saved data unreadable.
+  Spreadsheet formula characters are guarded on export and unguarded on import.
+- **Backups and saved data** go through one strict shape check; anything wrong loads as "no data" and never throws.
+- **Pictures** must be `data:image/(jpeg|png|webp);base64,...` under 70,000 characters; SVG is refused. A 46,000 x 46,000 pixel image (8.5 GB
+  decoded, 8 MB on disk) is refused by the browser with a clear message and no crash.
+- `npm audit` reports 0 vulnerabilities; every dependency in the lockfile has an integrity hash and comes from the npm registry.
+
+To report a problem, open an issue. Do not post real bank data in an issue: the samples in `samples/statements/` are invented.
+
+Not covered: a full audit by a third party; Safari, Firefox and real phones; a determined attacker who can already run code on your device
+(they can read the browser's storage, as with any web app); `npm audit signatures` could not run in the build environment.
+
+## Known gaps
+
+- `debtPayoff` assumes 12 periods a year unless the caller passes `periodsPerYear(frequency)` (the rollover and the Debts page do). A payoff longer than 1,200 paydays is reported as "never".
+- Reports count pay from when tracking began using your *current* pay amount, so a pay rise is not reflected in past months. A month in progress always looks better than it will end up.
+- No plausibility check on fetched rates (a provider returning INR 8500 per USD would be accepted).
+- No weekend/holiday shift for paydays. A bill is dated on one day of the month; there is no "last day" rule beyond clamping.
+- CSV import has no per-column decimal-mark choice: both 1,234.56 and 1.234,56 are understood from their shape, but a lone "1,234" is read as 1234, not 1.234. It cannot read files with title lines above the header, or Excel (.xlsx) files; rows marked pending, reversed or declined are skipped, amounts in a currency Paceday does not have (pounds, yen, Swiss francs) are skipped as "unknown currency", and a Type column (debit / credit) is used when amounts are all positive; export as CSV first.
+- Goal pictures live in the browser's storage with everything else, so many large pictures can fill it. The app warns when saving fails.
+- Data lives only in one browser. Download a JSON copy from Settings, and restore it there.
+- Reminders only show while the app is open or in the background; nothing can notify you with the app fully closed until there is a push server.
+- The service worker is registered only in a production build (`npm run build && npm start`). In `npm run dev` the app is not installable and not available offline, on purpose, so edits are never hidden behind a stale copy.
+- Installing and notifications cannot be fully driven in automated tests: headless Chromium reports notifications as denied and never offers the install prompt. The tests stand in for those two browser services and check what the app asks of them.
+
+## Commands
+
+```
+npm run dev        # http://localhost:3000
+npm test           # engine + currency tests
+npm run typecheck
+npm run lint
+npm run build
+```

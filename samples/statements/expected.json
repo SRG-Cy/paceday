@@ -1,0 +1,2983 @@
+{
+ "01-us-bank.csv": {
+  "style": "US bank (MM/DD/YYYY, signed, running balance)",
+  "currency": "USD",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "02-uk-bank.csv": {
+  "style": "UK bank (DD/MM/YYYY, paid out / paid in)",
+  "currency": "EUR",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "03-indian-bank.csv": {
+  "style": "Indian bank (DD/MM/YY, Narration, Withdrawal / Deposit, lakh grouping)",
+  "currency": "INR",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "04-german-bank.csv": {
+  "style": "German bank (semicolons, DD.MM.YYYY, decimal comma, CRLF, BOM)",
+  "currency": "EUR",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "05-credit-card.csv": {
+  "style": "Credit card (positive purchases, negative payments, category column)",
+  "currency": "USD",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "06-tab-separated-iso-dates-signed-amount.csv": {
+  "style": "Tab-separated, ISO dates, signed amount",
+  "currency": "USD",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "07-no-header-row-date-description-amount.csv": {
+  "style": "No header row: date, description, amount",
+  "currency": "USD",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "08-month-name-dates.csv": {
+  "style": "Month-name dates (Dec 3, 2026), currency symbols, parentheses for money out",
+  "currency": "USD",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "09-revolut-like.csv": {
+  "style": "Revolut-like (date and time, completed rows only)",
+  "currency": "EUR",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "10-paceday-s-own-export.csv": {
+  "style": "Paceday's own export",
+  "currency": "USD",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ },
+ "11-mint-like-positive-amounts-with-type-column.csv": {
+  "style": "Mint-like (all amounts positive, a Transaction Type column)",
+  "currency": "USD",
+  "spent": [
+   {
+    "date": "2026-12-23",
+    "name": "Chai Point ₹ stall",
+    "minor": 80823
+   },
+   {
+    "date": "2026-12-23",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 1813
+   },
+   {
+    "date": "2026-12-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 1656
+   },
+   {
+    "date": "2026-12-12",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 14072
+   },
+   {
+    "date": "2026-12-11",
+    "name": "@HOME STORE",
+    "minor": 60537
+   },
+   {
+    "date": "2026-12-07",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4388
+   },
+   {
+    "date": "2026-12-02",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 145255
+   },
+   {
+    "date": "2026-12-02",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 818
+   },
+   {
+    "date": "2026-11-28",
+    "name": "TRADER JOE'S #552",
+    "minor": 609
+   },
+   {
+    "date": "2026-11-28",
+    "name": "Bäckerei Schmidt",
+    "minor": 4715
+   },
+   {
+    "date": "2026-11-28",
+    "name": "NETFLIX.COM",
+    "minor": 199698
+   },
+   {
+    "date": "2026-11-26",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 246797
+   },
+   {
+    "date": "2026-11-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 63506
+   },
+   {
+    "date": "2026-11-22",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 89698
+   },
+   {
+    "date": "2026-11-20",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4222
+   },
+   {
+    "date": "2026-11-18",
+    "name": "Chai Point ₹ stall",
+    "minor": 127396
+   },
+   {
+    "date": "2026-11-06",
+    "name": "AMAZON.COM*2K4RT AMZN.COM/BILL WA",
+    "minor": 231843
+   },
+   {
+    "date": "2026-11-06",
+    "name": "STARBUCKS #1234 SEATTLE WA",
+    "minor": 1914
+   },
+   {
+    "date": "2026-11-04",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 535
+   },
+   {
+    "date": "2026-11-04",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 4770
+   },
+   {
+    "date": "2026-11-01",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 3355
+   },
+   {
+    "date": "2026-10-30",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 157174
+   },
+   {
+    "date": "2026-10-28",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 3277
+   },
+   {
+    "date": "2026-10-26",
+    "name": "CINEMA CITY (2 TICKETS)",
+    "minor": 45336
+   },
+   {
+    "date": "2026-10-25",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 84837
+   },
+   {
+    "date": "2026-10-22",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 176923
+   },
+   {
+    "date": "2026-10-22",
+    "name": "SPOTIFY P1A2B3",
+    "minor": 168390
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-20",
+    "name": "ZARA HOME 0412",
+    "minor": 209111
+   },
+   {
+    "date": "2026-10-19",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 173433
+   },
+   {
+    "date": "2026-10-17",
+    "name": "-- refund test shop --",
+    "minor": 113381
+   },
+   {
+    "date": "2026-10-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 1168
+   },
+   {
+    "date": "2026-10-13",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 746
+   },
+   {
+    "date": "2026-10-12",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 3719
+   },
+   {
+    "date": "2026-10-11",
+    "name": "@HOME STORE",
+    "minor": 195890
+   },
+   {
+    "date": "2026-10-10",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 27766
+   },
+   {
+    "date": "2026-10-10",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 193896
+   },
+   {
+    "date": "2026-10-06",
+    "name": "DELTA AIR 0062345678",
+    "minor": 4778
+   },
+   {
+    "date": "2026-10-04",
+    "name": "UBER   *TRIP HELP.UBER.COM",
+    "minor": 4091
+   },
+   {
+    "date": "2026-09-30",
+    "name": "NETFLIX.COM",
+    "minor": 207939
+   },
+   {
+    "date": "2026-09-28",
+    "name": "SHELL OIL 57444",
+    "minor": 123
+   },
+   {
+    "date": "2026-09-23",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 427
+   },
+   {
+    "date": "2026-09-21",
+    "name": "JOE'S \"BEST\" PIZZA, BROOKLYN",
+    "minor": 196429
+   },
+   {
+    "date": "2026-09-17",
+    "name": "PAYPAL *GIFTSHOP",
+    "minor": 241222
+   },
+   {
+    "date": "2026-09-16",
+    "name": "A very long merchant description that goes on and on to test cut-off behaviour in the list view of payments",
+    "minor": 1645
+   },
+   {
+    "date": "2026-09-16",
+    "name": "@HOME STORE",
+    "minor": 4404
+   },
+   {
+    "date": "2026-09-15",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 215749
+   },
+   {
+    "date": "2026-09-08",
+    "name": "ELECTRIC CO AUTOPAY",
+    "minor": 102047
+   },
+   {
+    "date": "2026-09-06",
+    "name": "METRO CARD RELOAD",
+    "minor": 174603
+   },
+   {
+    "date": "2026-09-02",
+    "name": "CVS/PHARMACY #08765",
+    "minor": 96828
+   },
+   {
+    "date": "2026-08-29",
+    "name": "ZARA HOME 0412",
+    "minor": 2626
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   },
+   {
+    "date": "2026-08-27",
+    "name": "GYM MEMBERSHIP =FIT",
+    "minor": 2140
+   }
+  ]
+ }
+}
