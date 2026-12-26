@@ -7,10 +7,12 @@ import { checkAmount, checkDate } from "../lib/engine/validate";
 import { sampleState } from "../lib/seed/sample";
 import { emptyState } from "../lib/store/reducer";
 import { useApp } from "../lib/store/AppProvider";
+import { SyncSignIn } from "./SyncCard";
 import { Btn, Field, inputCls } from "./ui";
 
 export default function Welcome() {
-  const { today, startFresh } = useApp();
+  const { today, startFresh, sync } = useApp();
+  const [showSync, setShowSync] = useState(false);
   const [cur, setCur] = useState<CurrencyCode>("USD");
   const [bank, setBank] = useState("");
   const [income, setIncome] = useState("");
@@ -62,6 +64,12 @@ export default function Welcome() {
       </form>
       <p className="my-4 text-center text-sm text-zinc-500 dark:text-zinc-400">or</p>
       <Btn variant="ghost" className="w-full py-2.5" onClick={() => startFresh(sampleState(today))}>Try it with sample data</Btn>
+      {sync.ctl && sync.view.status !== "off" && (
+        <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+          <button type="button" className="link underline text-sm" aria-expanded={showSync} onClick={() => setShowSync(!showSync)}>Already use Paceday on another device? Sign in to sync</button>
+          {showSync && <div className="mt-3"><SyncSignIn compact /></div>}
+        </div>
+      )}
       </div>
     </div>
   );

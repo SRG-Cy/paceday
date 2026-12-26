@@ -14,8 +14,65 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and press "Try it with sample data". Everything is saved in your browser only.
+Open http://localhost:3000 and press "Try it with sample data". Everything is saved in your browser only, unless you turn on
+[sync between devices](#sync-between-devices-optional).
 Exchange rates need an internet connection; offline, the app keeps working in your home currency.
+
+## Sync between devices (optional)
+
+Off by default. With it off, Paceday makes no network calls except exchange rates. Turn it on and you can sign in on a second device and keep
+both in step. It uses a free [Supabase](https://supabase.com) project that **you** own, so there is no Paceday server and nobody else's account involved.
+
+**How your data is protected.** Your data is locked on your device before it is sent, with a key made from your password. Supabase stores only
+scrambled text, a version number and a time. It cannot read your balance, payments, bills or goals, and it never sees your password.
+
+- Sign-in: your password goes through PBKDF2-SHA256 (600,000 rounds, a salt made from your e-mail). From that, two *different* keys are made.
+  One (the "sign-in key") is sent to Supabase in place of a password. The other (the "encryption key") stays on the device, stored in a way that
+  scripts on the page can use but cannot read out.
+- Your data is encrypted with AES-256-GCM, a fresh random IV every time, and the e-mail address is bound into the encryption, so one person's
+  copy cannot be moved into another's account. Any change to the copy, even one character, makes it fail to open.
+- A row in the database can be read or changed only by its owner (row-level security, tested in `supabase/test/`).
+
+**What it cannot do.**
+- **There is no password reset.** The password is also the key to your data. If you forget it, the online copy is unreadable. Your devices keep
+  their data, so sign out, make a new account, and upload from a device (or restore a backup file).
+- **Choose a long password.** Anyone who got a copy of the online data could try passwords against it offline. The 600,000 rounds slow that down;
+  a long password stops it. Paceday asks for at least 10 characters, but a phrase of several words is much stronger.
+- **The service can hold back or replay old copies.** It cannot read or forge your data, but it can keep an old copy and hand it back under a newer
+  version number, and nothing on your device can tell. If you ever suspect that, compare with a backup file. (A test in `tests/syncSecurity.test.ts`
+  documents this limit.)
+- The service can see that you have an account, your e-mail address, when you sync and roughly how big your data is.
+- The anon key in the build is public by design. **Never put the `service_role` key in this app.**
+
+**Set it up (about 10 minutes).**
+1. Make a free project at supabase.com (Dashboard, New project). Note that free projects are paused after about a week without activity;
+   using Paceday daily is normally enough to prevent that, and you can resume a paused project from the dashboard.
+2. In the project, open **SQL Editor**, paste all of `supabase/schema.sql`, and run it. It is safe to run again.
+3. **Authentication, Sign In / Providers, Email**: leave e-mail sign-in on. If you want to skip e-mail confirmation (simplest for one person),
+   turn "Confirm email" off. If you leave it on, a new account must click the link Supabase e-mails before signing in; set
+   **Authentication, URL Configuration, Site URL** to the address where you host Paceday.
+4. **Project Settings, API**: copy the *Project URL* and the *anon / publishable* key.
+5. Copy `.env.example` to `.env.local` and fill in the two values. Restart `npm run dev`, or rebuild (`npm run build && npm start`).
+   The values are read when the app is built, so rebuild after changing them.
+6. Open Settings in the app: a **Sync between devices** card appears. Create an account, then sign in on your other devices with the same e-mail and
+   password. On a new device, the welcome screen also has a "Sign in to sync" link.
+
+**Using it.** Changes go up a few seconds after you make them, and each device checks for new data every minute and when you come back to the tab.
+If you edit on two devices before they have synced, Paceday asks which copy to keep rather than choosing for you; you can download a backup first.
+Rolling over to a new day is not counted as an edit, so two devices opened on the same morning do not conflict. Only one open tab per device does the syncing.
+Settings has Sync now, Sign out (your data stays on the device), Change password (signs other devices out, and they ask for the new password) and
+Delete online account (removes the online copy and login; devices keep their data).
+
+**Putting the app itself online** so you can reach it from a phone: build with `npm run build` and run `npm start` on any Node host, with the two
+`NEXT_PUBLIC_SUPABASE_*` values set in that host's environment at build time. I have not tried a specific host. The app only works over
+HTTPS (or `localhost`), which sync needs for its encryption.
+
+**Tests.** `tests/sync.test.ts` and `tests/syncSecurity.test.ts` run two simulated devices against an in-memory stand-in for Supabase
+(`tests/fixtures/fakeSupabase.ts`), including hostile and garbage replies. `supabase/test/` runs `schema.sql` on a real PostgreSQL and checks who can
+see and change what. `e2e/sync.js` drives two real browsers against that stand-in over HTTP: start `npx tsx scripts/fake-supabase-server.ts 54399`,
+build with `NEXT_PUBLIC_SUPABASE_URL=http://localhost:54399` and any 30-character key, start the app on port 3111, then `node e2e/sync.js`.
+**Not tested:** a real Supabase project (this was built without access to one; the sign-in and database calls follow Supabase's documented
+GoTrue and PostgREST interfaces, but the first real use may find a difference), Safari, Firefox and real phones, and any host for the app.
 
 ## Open source release checklist
 
@@ -37,7 +94,7 @@ Still to do before publishing:
 2. **Real devices.** Everything was tested in Chromium. Try it on a phone, in Safari and in Firefox, and with a
    screen reader.
 
-## Status: Phase 3a plus goal pictures and CSV import (accounts and sync still to come)
+## Status: Phase 3 complete (installable, offline, reminders, goal pictures, CSV import, optional sync)
 
 Working: Overview (safe to spend, daily allowance, quick-add, coming up, balance chart, budgets, goals, latest),
 Spending (search, filter by budget, recategorise, remove), Bills (add, repeat monthly, mark paid, overdue),
@@ -68,7 +125,7 @@ app (same day, name, amount and currency) are skipped. Imported payments are tre
 balance, so the balance does not move (tick the box to take them from it instead). Every import can be undone.
 Limits: 2 MB and 5,000 rows per file.
 
-Not built yet (Phase 3b): accounts and sync across devices (needs a Supabase project), notifications while the app is
+Sync across devices is built (optional, see [Sync between devices](#sync-between-devices-optional)). Not built: notifications while the app is
 closed (a phone cannot wake a closed web app without a push server).
 
 ## The look
@@ -133,8 +190,9 @@ greys are re-tinted there, so changing the look means editing that one file (plu
 
 ## Security
 
-Paceday has no server, no account and no network calls except two exchange-rate lookups, so the aim is that nothing you type can leave your
-browser and nothing in a file you import can run.
+Out of the box Paceday has no server, no account and no network calls except two exchange-rate lookups, so the aim is that nothing you type can leave your
+browser and nothing in a file you import can run. If you turn on [sync](#sync-between-devices-optional), one more host (your own Supabase project) is added to
+the policy at build time, and only encrypted data goes there.
 
 - **Content-Security-Policy** (`next.config.ts`): scripts, styles, images and fonts only from the app itself; the only outside hosts allowed are
   `api.frankfurter.dev` and `open.er-api.com`; no frames, no plugins, no other `<base>`, no form posts elsewhere, and the app cannot be shown inside
@@ -162,8 +220,8 @@ Not covered: a full audit by a third party; Safari, Firefox and real phones; a d
 - No weekend/holiday shift for paydays. A bill is dated on one day of the month; there is no "last day" rule beyond clamping.
 - CSV import has no per-column decimal-mark choice: both 1,234.56 and 1.234,56 are understood from their shape, but a lone "1,234" is read as 1234, not 1.234. It cannot read files with title lines above the header, or Excel (.xlsx) files; rows marked pending, reversed or declined are skipped, amounts in a currency Paceday does not have (pounds, yen, Swiss francs) are skipped as "unknown currency", and a Type column (debit / credit) is used when amounts are all positive; export as CSV first.
 - Goal pictures live in the browser's storage with everything else, so many large pictures can fill it. The app warns when saving fails.
-- Data lives only in one browser. Download a JSON copy from Settings, and restore it there.
-- Reminders only show while the app is open or in the background; nothing can notify you with the app fully closed until there is a push server.
+- Without sync, data lives only in one browser: download a JSON copy from Settings, and restore it there. With sync, see the limits listed under [Sync](#sync-between-devices-optional). The number of password rounds is fixed at 600,000 for every account; raising it later needs a versioned migration.
+- Reminders only show while the app is open or in the background; nothing can notify you with the app fully closed until there is a push server. (A push server is not part of sync.)
 - The service worker is registered only in a production build (`npm run build && npm start`). In `npm run dev` the app is not installable and not available offline, on purpose, so edits are never hidden behind a stale copy.
 - Installing and notifications cannot be fully driven in automated tests: headless Chromium reports notifications as denied and never offers the install prompt. The tests stand in for those two browser services and check what the app asks of them.
 

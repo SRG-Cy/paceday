@@ -23,7 +23,9 @@
     "e2e:extras": "node e2e/extras.js",
     "e2e:security": "node e2e/security.js",
     "e2e:statements": "node e2e/statements.js",
-    "e2e:journey": "node e2e/journey.js"
+    "e2e:journey": "node e2e/journey.js",
+    "e2e:sync": "node e2e/sync.js",
+    "sync:fake": "tsx scripts/fake-supabase-server.ts 54399"
   },
   "dependencies": {
     "next": "16.5.3",

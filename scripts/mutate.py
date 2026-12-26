@@ -188,8 +188,56 @@ M=[
 ("reducer","huge converted value accepted",'t.homeMinor > 0 && t.homeMinor < LIMIT','t.homeMinor > 0'),
 ("reducer","overflowing balance accepted",'if (Math.abs(nextBank) >= LIMIT) return s;',''),
 ("reducer","balance ignores the import's total",'const nextBank = s.bank - (a.takeFromBalance ? sum(fresh.map((t) => t.homeMinor)) : 0);','const nextBank = s.bank;'),
+# ---- sync ----
+("scrypto","encryption no longer bound to the account","const aad = (account: string) => enc.encode(\"paceday:v1:\" + normalizeEmail(account));","const aad = (_account: string) => enc.encode(\"paceday:v1:\");"),
+("scrypto","iterations floor removed","iterations < MIN_ITERATIONS ||","false ||"),
+("scrypto","iterations ceiling removed","iterations > MAX_ITERATIONS)","false)"),
+("scrypto","short salt accepted","if (salt.length < SALT_BYTES) throw new Error(\"salt too short\");",""),
+("scrypto","IV is always zero","const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));","const iv = new Uint8Array(12);"),
+("scrypto","encryption key derived like the sign-in key","info(\"paceday-enc\")","info(\"paceday-auth\")"),
+("scrypto","encryption key readable by scripts","{ name: \"AES-GCM\", length: 256 }, extractableForTests,","{ name: \"AES-GCM\", length: 256 }, true,"),
+("scrypto","non-canonical base64 accepted","  if (toB64u(out) !== s) throw new Error(\"not canonical base64url\");","  "),
+("scrypto","salt ignores e-mail case and spaces","enc.encode(\"paceday:salt:v1:\" + normalizeEmail(email))","enc.encode(\"paceday:salt:v1:\" + email)"),
+("scrypto","canonical text not sorted","Object.keys(o).filter((k) => o[k] !== undefined).sort()","Object.keys(o).filter((k) => o[k] !== undefined)"),
+("sprot","e-mail not trimmed","e.normalize(\"NFKC\").trim().toLowerCase()","e.normalize(\"NFKC\").toLowerCase()"),
+("sprot","e-mail not lower-cased","e.normalize(\"NFKC\").trim().toLowerCase()","e.normalize(\"NFKC\").trim()"),
+("sengine","empty server does not push","if (f.serverEmpty) return \"push\";","if (f.serverEmpty) return \"nothing\";"),
+("sengine","server behind this device is accepted","  if (f.serverVersion < f.lastVersion) return \"conflict\";","  if (f.serverVersion < f.lastVersion) return \"pull\";"),
+("sengine","first sign-in with data on both sides does not ask","  if (f.lastVersion === 0) return \"conflict\";","  if (f.lastVersion === 0) return \"pull\";"),
+("sengine","both changed pulls over this device's edits","return f.localChanged ? \"conflict\" : \"pull\";","return \"pull\";"),
+("sengine","identical copies are a conflict","if (f.sameAsLocal) return \"adopt\";","if (f.sameAsLocal && false) return \"adopt\";"),
+("sengine","unchanged but server moved does not download","!f.serverEmpty && f.serverVersion !== f.lastVersion","!f.serverEmpty && f.serverVersion === f.lastVersion"),
+("sctl","edits during a sync are marked as sent","lastVersion: saved.version, lastSyncAt: this.d.now(), dirty: this.seq === seq ? false : true,","lastVersion: saved.version, lastSyncAt: this.d.now(), dirty: false,"),
+("sctl","pushed edits stay marked as unsent","lastVersion: saved.version, lastSyncAt: this.d.now(), dirty: this.seq === seq ? false : true,","lastVersion: saved.version, lastSyncAt: this.d.now(), dirty: true,"),
+("sctl","pulled data is marked as an edit (would push straight back)","this.upd({ lastVersion: row.version, lastSyncAt: this.d.now(), dirty: this.seq === seq ? false : true, pendingRekey: false });","this.upd({ lastVersion: row.version, lastSyncAt: this.d.now(), dirty: true, pendingRekey: false });"),
+("sctl","an edit does not count","  markDirty() {\n    this.seq++;","  markDirty() {\n    "),
+("sctl","syncs overlap","const r = this.chain.then(fn, fn);","const r = fn();"),
+("sctl","an expired sign-in is not renewed and retried","if (!(e instanceof SyncError) || e.code !== \"unauthorized\") throw e;","throw e;"),
+("sctl","other devices stay signed in after a password change","        await this.d.api!.signOut(again.accessToken, \"others\"); // other devices still hold the old key: sign them out\n",""),
+("sctl","password change forgets the pending re-save","...this.fromAuth(again, s0.lastVersion, { lastSyncAt: s0.lastSyncAt, dirty: s0.dirty }), pendingRekey: true }","...this.fromAuth(again, s0.lastVersion, { lastSyncAt: s0.lastSyncAt, dirty: s0.dirty }), pendingRekey: false }"),
+("sctl","signing out keeps the encryption key","this.s = null; clearSession(this.d.kv); await this.d.keys.clear();\n    this.set({ status: this.d.api ? \"signedOut\" : \"off\", email: null, lastSyncAt: null, problem: null, actionProblem: null, conflict: null, confirmEmail: false","this.s = null; clearSession(this.d.kv);\n    this.set({ status: this.d.api ? \"signedOut\" : \"off\", email: null, lastSyncAt: null, problem: null, actionProblem: null, conflict: null, confirmEmail: false"),
+("sctl","an online copy that is not valid data is loaded","          if (!isPlannerState(parsed)) { this.set({ status: \"unreadable\", problem: \"decrypt\" }); return; }\n          remote = parsed;","          remote = parsed as PlannerState;"),
+("sctl","a copy that fails to decrypt is ignored","try { text = await decryptText(row.blob, key, email); } catch { this.set({ status: \"unreadable\", problem: \"decrypt\" }); return; }","try { text = await decryptText(row.blob, key, email); } catch { return; }"),
+("sctl","a pull ignores an edit made while downloading","if (action === \"pull\") { if (this.seq !== seq) continue; this.pull(s, row!, remote!, seq);","if (action === \"pull\") { this.pull(s, row!, remote!, seq);"),
+("sctl","pushing never checks the size limit","if (blob.length > MAX_BLOB_CHARS) throw new SyncError(\"too_large\");","if (false) throw new SyncError(\"too_large\");"),
+("sctl","the current password is never checked","const a = await this.d.api!.signIn(s0.email, old.authKey); // proves the current password","const a = s0; void old; // proves the current password"),
+("sctl","weak new password accepted","if (next.length < MIN_PASSWORD) { this.set({ actionProblem: \"weak_password_local\" }); return false; }",""),
+("sctl","account problems are cleared by a background sync","this.set({ status: \"syncing\", problem: null, retryAfter: undefined });","this.set({ status: \"syncing\", problem: null, actionProblem: null, retryAfter: undefined });"),
+("ssb","redirects are followed","redirect: \"error\"","redirect: \"follow\""),
+("ssb","cookies are sent","credentials: \"omit\"","credentials: \"include\""),
+("ssb","referrer is sent","referrerPolicy: \"no-referrer\"","referrerPolicy: \"origin\""),
+("ssb","version 0 accepted from the service","o.version < 1 ||","o.version < 0 ||"),
+("ssb","several rows accepted","r.data.length > 1) throw new SyncError(\"bad_reply\", r.status);\n      return r.data.length === 0","r.data.length > 100) throw new SyncError(\"bad_reply\", r.status);\n      return r.data.length === 0"),
+("ssb","http accepted for any host","(u.protocol === \"https:\" || (u.protocol === \"http:\" && local))","(u.protocol === \"https:\" || u.protocol === \"http:\")"),
+("ssb","address with a password accepted","if (u.username || u.password || u.search","if (u.search"),
+("ssb","user id not escaped in the query","encodeURIComponent(userId)","userId"),
+("ssb","a lost update race is reported as success","if (r.data.length === 0) throw new SyncError(\"conflict\", 200);","if (r.data.length === 0) return { version: baseVersion + 1, blob, updatedAt: \"\" };"),
+("sctl","sign-out ends every other device's sign-in too","await this.d.api.signOut(s.accessToken, \"local\");","await this.d.api.signOut(s.accessToken, \"others\");"),
+("ssb","absurd sign-in lifetime accepted","d.expires_in > 31_536_000","d.expires_in > 3e15"),
+("ssess","unsent-edit flag not checked","typeof s.dirty === \"boolean\" &&","true &&"),
+("ssess","user id not checked","typeof s.userId === \"string\" && UUID.test(s.userId) &&","typeof s.userId === \"string\" &&"),
 ]
-path={'image':'src/lib/engine/image.ts','csvi':'src/lib/engine/csvImport.ts','storage':'src/lib/store/storage.ts','reminders':'src/lib/engine/reminders.ts','prefs':'src/lib/store/reminderPrefs.ts','reducer':'src/lib/store/reducer.ts','planner2':'src/lib/engine/planner.ts','quick':'src/lib/engine/quickAdd.ts','validate':'src/lib/engine/validate.ts','storage':'src/lib/store/storage.ts','csv':'src/lib/engine/csv.ts','insights':'src/lib/engine/insights.ts','backup':'src/lib/store/backup.ts','planner':'src/lib/engine/planner.ts','dates':'src/lib/engine/dates.ts','money':'src/lib/currency/money.ts','rates':'src/lib/currency/rates.ts'}
+path={'scrypto':'src/lib/sync/crypto.ts','sprot':'src/lib/sync/protocol.ts','sengine':'src/lib/sync/engine.ts','sctl':'src/lib/sync/controller.ts','ssb':'src/lib/sync/supabase.ts','ssess':'src/lib/sync/session.ts','image':'src/lib/engine/image.ts','csvi':'src/lib/engine/csvImport.ts','storage':'src/lib/store/storage.ts','reminders':'src/lib/engine/reminders.ts','prefs':'src/lib/store/reminderPrefs.ts','reducer':'src/lib/store/reducer.ts','planner2':'src/lib/engine/planner.ts','quick':'src/lib/engine/quickAdd.ts','validate':'src/lib/engine/validate.ts','storage':'src/lib/store/storage.ts','csv':'src/lib/engine/csv.ts','insights':'src/lib/engine/insights.ts','backup':'src/lib/store/backup.ts','planner':'src/lib/engine/planner.ts','dates':'src/lib/engine/dates.ts','money':'src/lib/currency/money.ts','rates':'src/lib/currency/rates.ts'}
 # fix placeholder mutation 2 (bills due on payday counted)
 M[1]=("planner","bills due ON payday counted","periodStart(s.pay, today), addDays(payday, -1)).filter","periodStart(s.pay, today), payday).filter")
 # crash recovery: if an earlier run was killed mid-way, .src_backup still holds the pristine source. Restore it first.
@@ -204,7 +252,8 @@ try:
     f=os.path.join(root,path[key]); src=open(f).read()
     if src.count(old)!=1: print('SKIP (pattern count %d): %s'%(src.count(old),name)); continue
     open(f,'w').write(src.replace(old,new))
-    r=subprocess.run(['npx','vitest','run'],cwd=root,capture_output=True,text=True)
+    tests=['tests/sync.test.ts','tests/syncSecurity.test.ts'] if key.startswith('s') and key in ('scrypto','sprot','sengine','sctl','ssb','ssess') else []
+    r=subprocess.run(['npx','vitest','run',*tests],cwd=root,capture_output=True,text=True)
     killed=r.returncode!=0
     print(('KILLED   ' if killed else 'SURVIVED ')+name)
     if not killed: survived.append(name)

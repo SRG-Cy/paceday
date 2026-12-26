@@ -2,6 +2,7 @@
 import { useState } from "react";
 import InstallCard from "@/components/InstallCard";
 import ReminderSettings from "@/components/ReminderSettings";
+import SyncCard from "@/components/SyncCard";
 import { Btn, Card, Field, fmtDate, inputCls } from "@/components/ui";
 import { CURRENCIES, CURRENCY_CODES, toMajor, toMinor } from "@/lib/currency/money";
 import { spendingCsv } from "@/lib/engine/csv";
@@ -121,8 +122,10 @@ export default function Settings() {
 
       <InstallCard />
 
+      <SyncCard />
+
       <Card title="Your data">
-        <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">Everything is saved in this browser only. Download a copy now and then.</p>
+        <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">Everything is saved on this device. Download a copy now and then.</p>
         <div className="flex flex-wrap gap-2"><Btn variant="ghost" onClick={download}>Download everything (JSON)</Btn><Btn variant="ghost" onClick={csv}>Export spending (CSV)</Btn></div>
         <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
           <Field label="Restore from a backup (JSON)"><input type="file" accept=".json,application/json" className={inputCls} onChange={pickBackup} /></Field>

@@ -4,6 +4,9 @@ import { CURRENCY_CODES, convertMinor, formatMinor, toMinor, type Rates } from "
 import { getRates, withManualRate, rebase, type RateStore } from "../currency/rates";
 import { localISODate } from "../engine/dates";
 import type { CurrencyCode, ISODate, PlannerState } from "../engine/types";
+import { SyncController, type View } from "../sync/controller";
+import { syncApi } from "../sync/config";
+import { idbKeyStore, SYNC_KEY } from "../sync/session";
 import { reduce, type Action } from "./reducer";
 import { loadState, RATES_KEY, saveState, STATE_KEY } from "./storage";
 
@@ -24,10 +27,15 @@ interface Ctx {
   refreshRates: () => void;
   saveFailed: boolean;
   startFresh: (s: PlannerState) => void;
+  /** Online backup and sync. `ctl` is null until the page has loaded in the browser; its status is "off" when sync is not set up. */
+  sync: { ctl: SyncController | null; view: View };
 }
 
 const AppCtx = createContext<Ctx | null>(null);
 export const useApp = () => { const c = useContext(AppCtx); if (!c) throw new Error("useApp outside AppProvider"); return c; };
+
+const SYNC_OFF: View = { status: "off", email: null, lastSyncAt: null, problem: null, actionProblem: null, conflict: null, confirmEmail: false, dirty: false, rekeyPending: false };
+const DEBOUNCE_MS = 3000, POLL_MS = 60_000;
 
 const placeholder: PlannerState = {
   homeCurrency: "USD", displayCurrency: "USD", bank: 0, pay: { anchor: "2000-01-01", frequency: "monthly", income: 0 },
@@ -64,6 +72,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tick, setTick] = useState(0);
   const todayRef = useRef<ISODate>("2000-01-01");
   const ready = status === "ready";
+  // sync: the controller reads and replaces the data through these, so it never needs to know about React
+  const stateRef = useRef<PlannerState | null>(null);
+  const [ctl, setCtl] = useState<SyncController | null>(null);
+  const [syncView, setSyncView] = useState<View>(SYNC_OFF);
+  const leaderRef = useRef(false);
+  useEffect(() => { stateRef.current = ready ? state : null; }, [ready, state]);
 
   // 1. first load. The server cannot read localStorage, so this has to happen after mount.
   useEffect(() => {
@@ -72,6 +86,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const saved = loadState(localStorage);
     if (saved) { rawDispatch({ type: "replace", state: saved }); rawDispatch({ type: "rollover", today: t }); }
     metaDispatch({ type: "boot", today: t, hasSaved: !!saved });
+    stateRef.current = saved ? reduce(saved, { type: "rollover", today: t }) : null;
+    const c = new SyncController({
+      api: syncApi(), kv: localStorage, keys: idbKeyStore(), now: Date.now,
+      getState: () => stateRef.current,
+      applyState: (remote) => { // data that arrived from sync: show it, with today's rollover, without counting as an edit
+        const rolled = reduce(remote, { type: "rollover", today: todayRef.current });
+        stateRef.current = rolled; rawDispatch({ type: "replace", state: rolled }); metaDispatch({ type: "ready" });
+      },
+    });
+    setCtl(c); setSyncView(c.view());
+    const off = c.subscribe(setSyncView);
+    return () => off();
   }, []);
 
   // 2. the date can change while the app is open (midnight, laptop wake): roll over then
@@ -105,6 +131,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // 3. save every change
   useEffect(() => { if (ready) metaDispatch({ type: "saved", ok: saveState(localStorage, state) }); }, [state, ready]);
+
+  // 3b. sync. Only one open tab does the syncing (the others hand it their edits through the shared saved record),
+  // so two tabs never fight over the sign-in token. A tab that is not the sync tab still lets the person sign in and out.
+  useEffect(() => {
+    if (!ctl || ctl.view().status === "off") return;
+    let stopped = false, timer: ReturnType<typeof setTimeout> | undefined;
+    const kick = (delay = 0) => { if (!leaderRef.current) return; clearTimeout(timer); timer = setTimeout(() => { if (ctl.signedIn) ctl.requestSync(); }, delay); };
+    const onStorage = (e: StorageEvent) => { if (e.storageArea === localStorage && e.key === SYNC_KEY) { ctl.reload(); if (ctl.view().dirty) kick(DEBOUNCE_MS); } };
+    const onWake = () => { if (document.visibilityState === "visible") kick(500); };
+    const onOnline = () => kick(500);
+    window.addEventListener("storage", onStorage); document.addEventListener("visibilitychange", onWake); window.addEventListener("online", onOnline);
+    const poll = setInterval(() => kick(0), POLL_MS);
+    const locks = (navigator as Navigator & { locks?: { request: (n: string, o: { mode: string }, cb: () => Promise<void>) => Promise<void> } }).locks;
+    if (locks) void locks.request("paceday-sync-leader", { mode: "exclusive" }, () => { if (stopped) return Promise.resolve(); leaderRef.current = true; kick(500); return new Promise<void>(() => undefined); }).catch(() => { leaderRef.current = true; });
+    else { leaderRef.current = true; kick(500); } // an old browser without tab locks: assume this is the only tab
+    return () => { stopped = true; clearTimeout(timer); clearInterval(poll); window.removeEventListener("storage", onStorage); document.removeEventListener("visibilitychange", onWake); window.removeEventListener("online", onOnline); };
+  }, [ctl]);
+  // after the person's own change, send it a moment later (waiting a little so a burst of typing is one upload)
+  useEffect(() => {
+    if (!ready || !ctl || !leaderRef.current || ctl.view().status === "off" || !ctl.view().dirty) return;
+    const t = setTimeout(() => ctl.requestSync(), DEBOUNCE_MS); return () => clearTimeout(t);
+  }, [ready, ctl, state, syncView.dirty]);
 
   // 4. exchange rates, in the home currency, cached for a day. "Loading" is derived, never set in the effect.
   const home = state.homeCurrency;
@@ -145,13 +193,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [display, home, rates]);
   const ratesFor = useCallback((from: CurrencyCode) => (from === home ? rates ?? identity(home) : rates), [home, rates]);
 
-  const dispatch = useCallback((a: Action) => rawDispatch(a), []);
-  const startFresh = useCallback((s: PlannerState) => { rawDispatch({ type: "replace", state: s }); metaDispatch({ type: "ready" }); }, []);
+  // Everything the person does counts as an edit for sync, except a new day (which both devices work out for themselves).
+  const dispatch = useCallback((a: Action) => { rawDispatch(a); if (a.type !== "rollover") ctl?.markDirty(); }, [ctl]);
+  const startFresh = useCallback((s: PlannerState) => { rawDispatch({ type: "replace", state: s }); metaDispatch({ type: "ready" }); stateRef.current = s; ctl?.markDirty(); }, [ctl]);
   const refreshRates = useCallback(() => { try { localStorage.removeItem(RATES_KEY); } catch { /* cache is optional */ } setTick((t) => t + 1); }, []);
 
-  const value = useMemo<Ctx>(() => ({ status, state: effective, today, dispatch, fmt, toHome, ratesFor, ratesInfo: info, refreshRates, saveFailed, startFresh }),
+  const sync = useMemo(() => ({ ctl, view: syncView }), [ctl, syncView]);
+  const value = useMemo<Ctx>(() => ({ status, state: effective, today, dispatch, fmt, toHome, ratesFor, ratesInfo: info, refreshRates, saveFailed, startFresh, sync }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `info` is rebuilt from the values listed here
-    [status, effective, today, dispatch, fmt, toHome, ratesFor, fetched, current, ready, refreshRates, saveFailed, startFresh]);
+    [status, effective, today, dispatch, fmt, toHome, ratesFor, fetched, current, ready, refreshRates, saveFailed, startFresh, sync]);
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
 
