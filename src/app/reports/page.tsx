@@ -7,6 +7,7 @@ import { spendingCsv } from "@/lib/engine/csv";
 import { toMajor } from "@/lib/currency/money";
 import { useApp } from "@/lib/store/AppProvider";
 import { useTheme } from "@/components/useTheme";
+import { AiAskCard } from "@/components/AiHelpers";
 
 // chart series colours, 3:1 or better against the card in each theme
 const SERIES = { dark: { IN: "#ffc24d", OUT: "#8f95f0" }, light: { IN: "#b45309", OUT: "#4f46e5" } } as const;
@@ -104,6 +105,8 @@ export default function Reports() {
         </dl>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Own is the bank plus what is saved in goals. Owe is your debts.</p>
       </Card>
+
+      <AiAskCard />
 
       <div><Btn variant="ghost" onClick={download}>Export spending (CSV)</Btn></div>
     </div>

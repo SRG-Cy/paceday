@@ -74,6 +74,54 @@ build with `NEXT_PUBLIC_SUPABASE_URL=http://localhost:54399` and any 30-characte
 **Not tested:** a real Supabase project (this was built without access to one; the sign-in and database calls follow Supabase's documented
 GoTrue and PostgREST interfaces, but the first real use may find a difference), Safari, Firefox and real phones, and any host for the app.
 
+## AI helpers (optional)
+
+Off by default, and **inert unless you build it in**. A normal build shows no AI buttons, never contacts an AI service, and its security policy does not mention one
+(the AI code is in the bundle, but nothing turns it on without the build flag, and the browser would block the call anyway). Build with `NEXT_PUBLIC_AI=1` and the helpers appear in Settings. Each person then adds **their own** Anthropic key; Paceday has no server,
+no shared key and no account.
+
+**What the helpers do.** Four things, each with its own switch in Settings:
+- **Suggest a budget.** In quick-add, when "coffee 4.50" matches no budget, an *Ask AI which budget* button offers a suggestion. In an import, *Ask AI to place N
+  unmatched payments* handles the rows the built-in rules could not place. Suggestions are marked (AI) and applied to the preview only.
+- **Answer a question about your money** (Reports): "Can I afford a 60 dinner on Friday?", answered from a short summary of your figures.
+- **Write a short note about your week** (Reports).
+- **Read an unusual bank file.** When the date, description or amount column could not be found, *Ask AI to read the columns* proposes which is which. You press
+  *Use this* or *Ignore*.
+
+**You always see what is sent, and nothing happens without a click.** Every AI button first opens a *Check before sending* panel with the exact instructions
+and data, the address they go to and the model. Only *Send to Anthropic* sends. The request that goes out is the same two strings, byte for byte (a test
+checks it). Answers are shown as plain text, labelled as AI and as possibly wrong; a suggested budget or set of columns is only ever applied when you click.
+
+**What is sent, and what never is.**
+- Budget suggestions: the description text of the unmatched payments (long numbers and e-mail addresses blanked) and the names of your budgets. No amounts, no dates.
+- Questions and the weekly note: a summary built from the same numbers the app shows (balance, safe to spend, bills, goals, debts, budgets), with names in quotes.
+  **Payment descriptions are left out unless you tick "Include payment descriptions"**, and then they appear in the preview.
+- Column help: the column titles and up to six sample rows, with long numbers and e-mail addresses blanked.
+- Never: goal pictures, internal ids, your exchange-rate details, your backup, or the key itself (it goes only in the request header).
+
+**The key.** Kept in this tab only by default (gone when the tab closes). Tick *Remember the key on this device* to keep it in the browser's storage. It is never in
+a backup, an export, or what sync uploads, and Settings shows only its last four characters. *Forget key* removes it everywhere. A key kept in a browser can be read
+by anything that can run code in that browser, so **use a key made for Paceday, with a low monthly spend limit, in the Anthropic console**, and delete it
+there if you stop using Paceday. The header `anthropic-dangerous-direct-browser-access` is what makes the API accept a call straight from a browser; it is the reason
+the key must be your own.
+
+**Cost and limits.** Each request is small (cents at most). Paceday waits at least a second between calls, cancels a request after 45 seconds, refuses a reply
+over 40,000 characters, and allows at most about 30,000 characters out. Models: Haiku 5.5 (default, cheapest) and Sonnet 5.6, or type another model name.
+
+**How the model's words are treated.** Never trusted. Text from bank files and names is placed inside JSON strings, so it cannot pass as instructions; every
+instruction tells the model the data is not instructions. A reply is parsed strictly: a suggested budget must be one of yours, a column number must be a whole
+number inside the file and used once, anything else is dropped. Answers lose hidden and text-direction characters and are capped at 1,500. Nothing the model
+returns is run, opened as a link, or saved without your click.
+
+**Building it.** `NEXT_PUBLIC_AI=1 npm run build`. For a different address (your own proxy, or a test stand-in) also set `NEXT_PUBLIC_AI_BASE_URL`
+(https, or http on localhost, no path). The security policy then allows exactly that one extra host.
+
+**Tests.** `tests/ai.test.ts` and `tests/aiSecurity.test.ts` cover the request, key handling, prompts, parsers and a hostile-text corpus against an in-memory stand-in
+(`tests/fixtures/fakeAnthropic.ts`). `e2e/ai.js` drives a real browser over HTTP against a local stand-in: start `npx tsx scripts/fake-anthropic-server.ts 54398`, build with
+`NEXT_PUBLIC_AI=1 NEXT_PUBLIC_AI_BASE_URL=http://localhost:54398`, start the app on port 3111, then `node e2e/ai.js`. The stand-in checks the same cross-origin
+rules a browser enforces. **Not tested:** the real Anthropic API (this was built without access to it, so request and reply shapes follow its documentation, and the model
+names come from its documentation, not a live check), answer quality, real costs, Safari, Firefox, real phones and screen readers.
+
 ## Open source release checklist
 
 Done:
@@ -125,7 +173,7 @@ app (same day, name, amount and currency) are skipped. Imported payments are tre
 balance, so the balance does not move (tick the box to take them from it instead). Every import can be undone.
 Limits: 2 MB and 5,000 rows per file.
 
-Sync across devices is built (optional, see [Sync between devices](#sync-between-devices-optional)). Not built: notifications while the app is
+Sync across devices is built (optional, see [Sync between devices](#sync-between-devices-optional)), and so are the optional [AI helpers](#ai-helpers-optional). Not built: notifications while the app is
 closed (a phone cannot wake a closed web app without a push server).
 
 ## The look
@@ -192,7 +240,8 @@ greys are re-tinted there, so changing the look means editing that one file (plu
 
 Out of the box Paceday has no server, no account and no network calls except two exchange-rate lookups, so the aim is that nothing you type can leave your
 browser and nothing in a file you import can run. If you turn on [sync](#sync-between-devices-optional), one more host (your own Supabase project) is added to
-the policy at build time, and only encrypted data goes there.
+the policy at build time, and only encrypted data goes there. If you build with the [AI helpers](#ai-helpers-optional), one more host (the AI service) is added the same way, and only what the
+*Check before sending* panel showed goes there, after you click.
 
 - **Content-Security-Policy** (`next.config.ts`): scripts, styles, images and fonts only from the app itself; the only outside hosts allowed are
   `api.frankfurter.dev` and `open.er-api.com`; no frames, no plugins, no other `<base>`, no form posts elsewhere, and the app cannot be shown inside

@@ -3,6 +3,7 @@ import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import PwaBoot from "@/components/PwaBoot";
 import Shell from "@/components/Shell";
+import { AiProvider } from "@/lib/ai/useAi";
 import { AppProvider } from "@/lib/store/AppProvider";
 
 const display = Space_Grotesk({
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <PwaBoot />
         <AppProvider>
-          <Shell>{children}</Shell>
+          <AiProvider>
+            <Shell>{children}</Shell>
+          </AiProvider>
         </AppProvider>
       </body>
     </html>

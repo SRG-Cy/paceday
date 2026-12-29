@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { parseQuickAdd, type QuickAdd as Parsed } from "../lib/engine/quickAdd";
 import { useApp } from "../lib/store/AppProvider";
+import { AiCategoryHelper } from "./AiHelpers";
 import { Btn, inputCls, uid } from "./ui";
 
 export default function QuickAdd() {
@@ -44,6 +45,7 @@ export default function QuickAdd() {
         <div className="text-sm">
           <p className="mb-1 text-zinc-600 dark:text-zinc-400">Which budget is {ask.name}?</p>
           <div className="flex flex-wrap gap-2">{categories.map((c) => <Btn key={c} variant="ghost" onClick={() => commit(ask, c)}>{c}</Btn>)}</div>
+          <AiCategoryHelper key={ask.name} name={ask.name} categories={categories} onUse={(c) => commit(ask, c)} />
         </div>
       )}
       <p aria-live="polite" className="min-h-5 text-sm text-emerald-800 dark:text-emerald-300">

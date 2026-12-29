@@ -25,7 +25,9 @@
     "e2e:statements": "node e2e/statements.js",
     "e2e:journey": "node e2e/journey.js",
     "e2e:sync": "node e2e/sync.js",
-    "sync:fake": "tsx scripts/fake-supabase-server.ts 54399"
+    "sync:fake": "tsx scripts/fake-supabase-server.ts 54399",
+    "e2e:ai": "node e2e/ai.js",
+    "ai:fake": "tsx scripts/fake-anthropic-server.ts 54398"
   },
   "dependencies": {
     "next": "16.5.3",

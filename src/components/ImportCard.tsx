@@ -1,9 +1,12 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { CURRENCIES, CURRENCY_CODES, formatMinor } from "../lib/currency/money";
 import { analyzeCsv, decodeBytes, draftRows, MAX_IMPORT_BYTES, NO_COLUMN, skippedCounts, type DateOrder, type MapKey, type Mapping, type SignMode, type Table } from "../lib/engine/csvImport";
 import type { CurrencyCode } from "../lib/engine/types";
+import { useAi } from "../lib/ai/useAi";
+import type { ColumnSuggestion } from "../lib/ai/results";
 import { useApp } from "../lib/store/AppProvider";
+import { AiColumnsHelper, AiPlaceRows } from "./AiHelpers";
 import { Btn, Card, Field, fmtDate, inputCls, uid } from "./ui";
 
 const MAP_LABEL: Record<MapKey, string> = { date: "Date", description: "What it was", amount: "Amount", debit: "Money out (debit)", credit: "Money in (credit)", category: "Budget", currency: "Currency", type: "Type (debit or credit)", status: "Status (skip failed or pending)" };
@@ -21,14 +24,17 @@ export default function ImportCard() {
   const [cur, setCur] = useState<CurrencyCode>(s.homeCurrency);
   const [cat, setCat] = useState(s.budgets[0]?.category ?? "");
   const [take, setTake] = useState(false);
+  const ai = useAi();
+  const [placed, setPlaced] = useState<Map<string, string>>(new Map()); // budgets the AI suggested, by description, for this file only
+  const [fileNo, setFileNo] = useState(0); // a new number for every file, so the AI helpers start fresh with it
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ ids: string[]; msg: string } | null>(null);
   const budgets = useMemo(() => s.budgets.map((b) => b.category), [s.budgets]);
   const defCat = budgets.includes(cat) ? cat : budgets[0] ?? "";
 
-  const reset = () => { setTable(null); setMapping(null); setFileName(""); setError(null); if (input.current) input.current.value = ""; };
+  const reset = () => { setTable(null); setMapping(null); setFileName(""); setError(null); setPlaced(new Map()); setFileNo((n) => n + 1); if (input.current) input.current.value = ""; };
   const choose = async (f: File | undefined) => {
-    setDone(null); setError(null); setTake(false); // the tick-box never carries over to the next file
+    setDone(null); setError(null); setTake(false); setPlaced(new Map()); setFileNo((n) => n + 1); // the tick-box and any AI suggestions never carry over to the next file
     setTable(null); setMapping(null); setFileName(""); // a file that is refused must not leave the last one's preview (and its Import button) on screen
     if (!f) return;
     if (f.size > MAX_IMPORT_BYTES) { setError("That file is too big (over 2 MB). Split it into smaller files."); return; }
@@ -44,7 +50,12 @@ export default function ImportCard() {
   const rows = useMemo(() => (table && mapping && defCat
     ? draftRows(table, { mapping, dateOrder: order, sign, defaultCurrency: cur, defaultCategory: defCat }, { today, budgets, existing: s.transactions })
     : []), [table, mapping, order, sign, cur, defCat, today, budgets, s.transactions]);
-  const ready = rows.filter((r) => r.draft).map((r) => r.draft!);
+  const base = rows.filter((r) => r.draft).map((r) => r.draft!);
+  const ready = base.map((d) => (d.guessed && placed.has(d.name) ? { ...d, category: placed.get(d.name)!, guessed: false, ai: true } : { ...d, ai: false }));
+  const unmatched = [...new Set(base.filter((d) => d.guessed && !placed.has(d.name)).map((d) => d.name))];
+  const needColumns = !!mapping && (mapping.date < 0 || mapping.description < 0 || (mapping.amount < 0 && mapping.debit < 0 && mapping.credit < 0));
+  const applyColumns = useCallback((s: ColumnSuggestion) => { setMapping((m) => (m ? { ...m, ...s.mapping } : m)); if (s.dateOrder) setOrder(s.dateOrder); if (s.sign) setSign(s.sign); setPlaced(new Map()); }, []);
+  const addPlaced = useCallback((m: Map<string, string>) => setPlaced((prev) => new Map([...prev, ...m])), []);
   const skipped = skippedCounts(rows);
   const foreign = [...new Set(ready.map((d) => d.amount.currency))].find((c) => c !== s.homeCurrency);
   const rates = ratesFor(foreign ?? s.homeCurrency);
@@ -68,7 +79,7 @@ export default function ImportCard() {
         <Field label="Choose a CSV file">
           <input ref={input} type="file" accept=".csv,text/csv,text/plain" className={inputCls} data-testid="import-file" onChange={(e) => void choose(e.target.files?.[0])} />
         </Field>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">Works with the file your bank lets you download, or with Paceday&apos;s own export. Nothing leaves your device.</p>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">Works with the file your bank lets you download, or with Paceday&apos;s own export. {ai.origin ? "Nothing leaves your device unless you press an AI button and confirm what is sent." : "Nothing leaves your device."}</p>
         {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}
         {done && (
           <p role="status" className="text-sm text-emerald-800 dark:text-emerald-300">
@@ -88,6 +99,8 @@ export default function ImportCard() {
                 </Field>
               ))}
             </fieldset>
+
+            {needColumns && <AiColumnsHelper key={fileNo} table={table} onApply={applyColumns} />}
 
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Dates are written as">
@@ -119,6 +132,7 @@ export default function ImportCard() {
               <p className="font-medium">{ready.length} {ready.length === 1 ? "payment is" : "payments are"} ready to import.</p>
               {skipped.length > 0 && <p className="text-zinc-600 dark:text-zinc-400">Skipped: {skipped.map(([why, n]) => `${n} ${why}`).join(", ")}.</p>}
               {guessed > 0 && <p className="text-zinc-600 dark:text-zinc-400">{guessed} could not be matched to a budget and will go to {defCat}. You can change that later on the list.</p>}
+              {ready.some((d) => d.ai) && <p className="text-zinc-600 dark:text-zinc-400">{ready.filter((d) => d.ai).length} {ready.filter((d) => d.ai).length === 1 ? "budget was" : "budgets were"} suggested by AI (marked below). Check them before importing.</p>}
               {noRates && <p role="alert" className="text-red-700 dark:text-red-300">Exchange rates are unavailable, so I cannot convert {foreign} yet. Try again in a moment.</p>}
               {(mapping.date < 0 || (mapping.amount < 0 && mapping.debit < 0 && mapping.credit < 0)) && <p role="alert" className="text-red-700 dark:text-red-300">Pick which column holds the date and which holds the amount.</p>}
             </div>
@@ -133,7 +147,7 @@ export default function ImportCard() {
                       <tr key={d.line} className="border-t border-zinc-200 dark:border-zinc-800">
                         <td className="whitespace-nowrap py-1 pr-3">{fmtDate(d.date)}</td>
                         <td className="max-w-40 break-words py-1 pr-3 [overflow-wrap:anywhere]">{d.name}</td>
-                        <td className="py-1 pr-3">{d.category}</td>
+                        <td className="py-1 pr-3">{d.category}{d.ai && <span className="ml-1 text-xs text-zinc-600 dark:text-zinc-400">(AI)</span>}</td>
                         <td className="whitespace-nowrap py-1 text-right tabular-nums">{formatMinor(d.amount.minor, d.amount.currency)}</td>
                       </tr>
                     ))}
@@ -141,6 +155,8 @@ export default function ImportCard() {
                 </table>
               </div>
             )}
+
+            <AiPlaceRows key={fileNo} names={unmatched} budgets={budgets} onPlaced={addPlaced} />
 
             <div className="flex flex-wrap gap-2">
               <Btn disabled={!ready.length || noRates} onClick={run}>Import {ready.length} {ready.length === 1 ? "payment" : "payments"}</Btn>

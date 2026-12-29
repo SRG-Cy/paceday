@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { aiBuild } from "./src/lib/ai/config";
 import { cleanSupabaseUrl } from "./src/lib/sync/supabase";
 
 // A new value on every build: the service worker URL carries it, so each deploy installs a fresh worker and drops old caches.
@@ -10,13 +11,15 @@ const BUILD_ID = Date.now().toString(36);
 const dev = process.env.NODE_ENV !== "production";
 // Only when online sync is switched on at build time does the policy name one more host: that project's address, and nothing wider.
 const SYNC_HOST = cleanSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
+// Likewise for the optional AI helpers: only a build made with NEXT_PUBLIC_AI=1 names the AI service, and nothing wider.
+const AI_HOST = aiBuild();
 const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  `connect-src 'self' https://api.frankfurter.dev https://open.er-api.com${SYNC_HOST ? ` ${SYNC_HOST}` : ""}${dev ? " ws://localhost:* http://localhost:*" : ""}`,
+  `connect-src 'self' https://api.frankfurter.dev https://open.er-api.com${SYNC_HOST ? ` ${SYNC_HOST}` : ""}${AI_HOST ? ` ${AI_HOST}` : ""}${dev ? " ws://localhost:* http://localhost:*" : ""}`,
   "manifest-src 'self'",
   "worker-src 'self'",
   "object-src 'none'",

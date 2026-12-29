@@ -3,6 +3,7 @@ import { useState } from "react";
 import InstallCard from "@/components/InstallCard";
 import ReminderSettings from "@/components/ReminderSettings";
 import SyncCard from "@/components/SyncCard";
+import AiSettingsCard from "@/components/AiSettingsCard";
 import { Btn, Card, Field, fmtDate, inputCls } from "@/components/ui";
 import { CURRENCIES, CURRENCY_CODES, toMajor, toMinor } from "@/lib/currency/money";
 import { spendingCsv } from "@/lib/engine/csv";
@@ -123,6 +124,8 @@ export default function Settings() {
       <InstallCard />
 
       <SyncCard />
+
+      <AiSettingsCard />
 
       <Card title="Your data">
         <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">Everything is saved on this device. Download a copy now and then.</p>
