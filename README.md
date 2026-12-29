@@ -195,6 +195,19 @@ greys are re-tinted there, so changing the look means editing that one file (plu
 - Rates come from Frankfurter, falling back to open.er-api.com. Google Finance has no public API.
   The providers are written from their public docs and have not been called live yet.
 
+## Phones
+
+Paceday is built for phones first. `e2e/phone.js` runs every page on six emulated screens (iPhone SE, a 360 px Android, iPhone 14, Pixel 7, an iPhone in landscape and a
+768 px tablet) with real touch events and each phone's pixel density, in Chromium. For every page it checks: nothing wider than the screen, no text cut off, the last line of
+content clear of the floating bottom bar, every button, link and text box at least 44 px (a size a thumb can hit; the WCAG minimum is 24 px), and text boxes at 16 px or larger.
+Below 16 px, iPhone Safari zooms into the page when you tap a field. It also taps through quick-add, the "More" menu, a slider, Mark paid and the theme button, and
+checks the page allows pinch-zoom. Start the app with `npm run build && npm start`, then `BASE=http://localhost:3000 node e2e/phone.js`
+(add `SHOTS=/some/folder` to save a screenshot of every page).
+
+The rules live at the end of `src/app/globals.css` and apply only to touch screens (`pointer: coarse`) and narrow windows, so desktop keeps the compact sizes.
+**This is emulation, not a real phone.** It does not cover Safari or Firefox themselves, the install prompt, notifications, the native file and photo picker (including
+iPhone HEIC photos), the on-screen keyboard covering a field, or a screen reader. Try those on a real device before you rely on them.
+
 ## How it is tested
 
 - `npm test`: unit and property tests (engine, currency, input parsing, reducer, storage). Example-based, plus property-based (fast-check) tests that throw hundreds of random

@@ -49,7 +49,7 @@ export default function QuickAdd() {
         </div>
       )}
       <p aria-live="polite" className="min-h-5 text-sm text-emerald-800 dark:text-emerald-300">
-        {done && <>{done.msg} <button type="button" className="underline" onClick={() => { dispatch({ type: "removeTransaction", id: done.id }); setDone(null); }}>Undo</button></>}
+        {done && <>{done.msg} <button type="button" className="link underline" onClick={() => { dispatch({ type: "removeTransaction", id: done.id }); setDone(null); }}>Undo</button></>}
       </p>
     </form>
   );

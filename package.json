@@ -27,7 +27,8 @@
     "e2e:sync": "node e2e/sync.js",
     "sync:fake": "tsx scripts/fake-supabase-server.ts 54399",
     "e2e:ai": "node e2e/ai.js",
-    "ai:fake": "tsx scripts/fake-anthropic-server.ts 54398"
+    "ai:fake": "tsx scripts/fake-anthropic-server.ts 54398",
+    "e2e:phone": "node e2e/phone.js"
   },
   "dependencies": {
     "next": "16.5.3",

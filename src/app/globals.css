@@ -328,3 +328,52 @@
     fill: var(--color-zinc-600);
   }
 }
+
+/*
+ * Touch screens. Text fields are 16px so iPhone Safari does not zoom into the page when one is focused (it zooms in on anything smaller),
+ * and every control is at least 44px tall, the size a thumb can hit reliably. Desktop mice keep the compact sizes.
+ * These rules sit outside the layers on purpose, so they win over the utility classes on individual elements.
+ */
+@media (pointer: coarse), (max-width: 767px) {
+  .input {
+    font-size: 16px;
+  }
+}
+@media (pointer: coarse) {
+  .btn,
+  .btn-solid,
+  .btn-ghost,
+  .btn-danger,
+  .input:not(textarea),
+  a.link,
+  button.link,
+  header > a {
+    min-height: 44px;
+  }
+  .btn,
+  .btn-solid,
+  .btn-ghost,
+  .btn-danger {
+    min-width: 44px;
+  }
+  a.link,
+  button.link {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 0.25rem;
+  }
+  header > a {
+    display: flex;
+    align-items: center;
+  }
+  input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  label:has(> input[type="checkbox"]) {
+    min-height: 44px;
+  }
+  input[type="range"] {
+    min-height: 32px;
+  }
+}

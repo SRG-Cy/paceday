@@ -69,7 +69,7 @@ export default function Reports() {
               <tbody>
                 {[...rows].reverse().map((r) => (
                   <tr key={r.month} className={`border-t border-zinc-200 dark:border-zinc-800 ${r.month === month ? "bg-zinc-50 dark:bg-zinc-900" : ""}`}>
-                    <th scope="row" className="py-2 font-normal"><button type="button" aria-pressed={r.month === month} className="underline" onClick={() => setChosen(r.month)}>{fmtMonth(r.month)}</button>{r.month === cur && <span className="ml-2 text-xs text-zinc-600 dark:text-zinc-400">so far</span>}</th>
+                    <th scope="row" className="py-2 font-normal"><button type="button" aria-pressed={r.month === month} className="link underline" onClick={() => setChosen(r.month)}>{fmtMonth(r.month)}</button>{r.month === cur && <span className="ml-2 text-xs text-zinc-600 dark:text-zinc-400">so far</span>}</th>
                     <td className="py-2 text-right tabular-nums">{fmt(r.income, { compact: true })}</td>
                     <td className="py-2 text-right tabular-nums">{fmt(r.bills, { compact: true })}</td>
                     <td className="py-2 text-right tabular-nums">{fmt(r.spending, { compact: true })}</td>

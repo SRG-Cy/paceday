@@ -99,7 +99,7 @@ export default function AiSettingsCard() {
               <Btn variant="ghost" disabled={!ai.ready("test") || call.stage !== "idle"} onClick={() => { setResult(null); call.start(testSpec()); }}>Check that the key works</Btn>
               {!ai.hasKey && <span className="ml-2 text-sm text-zinc-600 dark:text-zinc-400">Save a key first.</span>}
               <AiPreview call={call} />
-              {result && <p role="status" className="text-sm text-emerald-800 dark:text-emerald-300">{result} <button type="button" className="underline" onClick={() => setResult(null)}>Close</button></p>}
+              {result && <p role="status" className="text-sm text-emerald-800 dark:text-emerald-300">{result} <button type="button" className="link underline" onClick={() => setResult(null)}>Close</button></p>}
             </div>
           </div>
         )}

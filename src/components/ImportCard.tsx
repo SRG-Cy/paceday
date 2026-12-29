@@ -83,7 +83,7 @@ export default function ImportCard() {
         {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}
         {done && (
           <p role="status" className="text-sm text-emerald-800 dark:text-emerald-300">
-            {done.msg} <button type="button" className="underline" onClick={() => { dispatch({ type: "removeTransactions", ids: done.ids }); setDone(null); }}>Undo import</button>
+            {done.msg} <button type="button" className="link underline" onClick={() => { dispatch({ type: "removeTransactions", ids: done.ids }); setDone(null); }}>Undo import</button>
           </p>
         )}
 

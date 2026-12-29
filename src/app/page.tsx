@@ -71,7 +71,7 @@ export default function Overview() {
 
       <Card title="Add spending"><QuickAdd /></Card>
 
-      <Card title="Bills before payday" action={<Link href="/bills" className="text-sm underline">All bills</Link>}>
+      <Card title="Bills before payday" action={<Link href="/bills" className="link text-sm underline">All bills</Link>}>
         {coming.length === 0 ? <p className="text-zinc-600 dark:text-zinc-400">No bills left before payday.</p> : (
           <>
             <p className="mb-1 text-sm text-zinc-600 dark:text-zinc-400">{fmt(o.billsDue, { compact: true })} to pay before payday</p>
@@ -95,7 +95,7 @@ export default function Overview() {
         <p className="text-sm text-zinc-600 dark:text-zinc-400">Lowest {fmt(lowest.balance, { compact: true })} on {fmtDate(lowest.date)}</p>
       </Card>
 
-      <Card title="Budgets" action={<Link href="/budgets" className="text-sm underline">Manage</Link>}>
+      <Card title="Budgets" action={<Link href="/budgets" className="link text-sm underline">Manage</Link>}>
         <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{fmt(usage.categories.reduce((n, c) => n + Math.max(0, c.left), 0), { compact: true })} left of {fmt(usage.categories.reduce((n, c) => n + c.limit, 0), { compact: true })}</p>
         <ul className="space-y-3">
           {usage.categories.slice(0, 6).map((c) => (
@@ -107,7 +107,7 @@ export default function Overview() {
         </ul>
       </Card>
 
-      <Card title="Goals" action={<Link href="/goals" className="text-sm underline">All goals</Link>}>
+      <Card title="Goals" action={<Link href="/goals" className="link text-sm underline">All goals</Link>}>
         {s.goals.length === 0 ? <p className="text-zinc-600 dark:text-zinc-400">No goals yet.</p> : (
           <ul className="space-y-3">
             {s.goals.map((g) => {
@@ -126,7 +126,7 @@ export default function Overview() {
         )}
       </Card>
 
-      <Card title="Recent spending" action={<Link href="/spending" className="text-sm underline">View all</Link>}>
+      <Card title="Recent spending" action={<Link href="/spending" className="link text-sm underline">View all</Link>}>
         {s.transactions.length === 0 ? <p className="text-zinc-600 dark:text-zinc-400">Nothing yet. Try “coffee 4.50” above.</p> : (
           <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {s.transactions.slice(0, 5).map((t) => (
