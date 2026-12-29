@@ -89,7 +89,7 @@ export default function ImportCard() {
 
         {table && mapping && (
           <div className="space-y-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-            <p className="text-sm">{fileName}: {table.rows.length} {table.rows.length === 1 ? "row" : "rows"} found{table.hasHeader ? "" : " (no title row)"}.</p>
+            <p className="text-sm">{fileName}: {table.rows.length} {table.rows.length === 1 ? "row" : "rows"} found{table.hasHeader ? "" : " (no title row)"}.{table.titleLines > 0 && ` Left out ${table.titleLines} ${table.titleLines === 1 ? "line" : "lines"} above the column names.`}</p>
 
             <fieldset className="grid gap-3 sm:grid-cols-2">
               <legend className="mb-1 text-sm font-medium">Which column is which?</legend>

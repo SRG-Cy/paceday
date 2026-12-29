@@ -168,7 +168,9 @@ and other ordinary pictures are accepted; SVG is refused because it can carry sc
 bank file (CSV)": choose a file, check how the columns were read, see a preview with what will be skipped and why, then
 import. It reads commas, semicolons, tabs and pipes; a byte-order mark; day-first and month-first dates (it asks when
 the file does not settle it); decimal points or commas; separate debit and credit columns or one signed amount; an
-optional budget and currency column; and the app's own export. Money coming in, future dates and payments already in the
+optional budget and currency column; amounts written with DR or CR after the number (DR is money out, CR is money in), a trailing minus, brackets, the
+Unicode minus and Swiss apostrophes (1'234.50); a few title lines above the column names (account number, statement period, balance), which are left out and
+reported on screen; and the app's own export. Money coming in, future dates and payments already in the
 app (same day, name, amount and currency) are skipped. Imported payments are treated as already inside your account
 balance, so the balance does not move (tick the box to take them from it instead). Every import can be undone.
 Limits: 2 MB and 5,000 rows per file.
@@ -222,7 +224,8 @@ iPhone HEIC photos), the on-screen keyboard covering a field, or a screen reader
   Indian lakh grouping, German semicolons and decimal commas, credit card, tab-separated, no header row, month-name dates with
   parentheses, Revolut-like, Paceday's own export, Mint-like) through the real screen and checks each saved payment (date, name,
   amount, currency), the total, the untouched balance, Undo and re-importing the same file against an answer key.
-  Regenerate the files with `npx tsx scripts/make-samples.ts`. `npm run e2e:journey`: a first-time user from a blank start, with every
+  Regenerate the files with `npx tsx scripts/make-samples.ts`. `npm run e2e:realworld`: title lines, DR/CR amounts, Swiss apostrophes and a semicolon file with a
+  title line on top, through the real screen. `npm run e2e:journey`: a first-time user from a blank start, with every
   figure checked against arithmetic done by hand.
 - `npm run e2e:security`: attacks on the running app. Security headers on every kind of page, files and paths the server must not give out,
   the policy really blocking fetch, beacon, WebSocket, XHR, image, script, frame, stylesheet, form and `<base>` to another site,
@@ -280,8 +283,11 @@ Not covered: a full audit by a third party; Safari, Firefox and real phones; a d
 - Reports count pay from when tracking began using your *current* pay amount, so a pay rise is not reflected in past months. A month in progress always looks better than it will end up.
 - No plausibility check on fetched rates (a provider returning INR 8500 per USD would be accepted).
 - No weekend/holiday shift for paydays. A bill is dated on one day of the month; there is no "last day" rule beyond clamping.
-- CSV import has no per-column decimal-mark choice: both 1,234.56 and 1.234,56 are understood from their shape, but a lone "1,234" is read as 1234, not 1.234. It cannot read files with title lines above the header, or Excel (.xlsx) files; rows marked pending, reversed or declined are skipped, amounts in a currency Paceday does not have (pounds, yen, Swiss francs) are skipped as "unknown currency", and a Type column (debit / credit) is used when amounts are all positive; export as CSV first.
-- Goal pictures live in the browser's storage with everything else, so many large pictures can fill it. The app warns when saving fails.
+- CSV import has no per-column decimal-mark choice: both 1,234.56 and 1.234,56 are understood from their shape, but a lone "1,234" is read as 1234, not 1.234. It cannot read Excel (.xlsx) files, and it finds the column names only if they sit just above the first payment (title lines above them are skipped, but a note or blank section between the column names and the payments is not); rows marked pending, reversed or declined are skipped, amounts in a currency Paceday does not have (pounds, yen, Swiss francs) are skipped as "unknown currency", and a Type column (debit / credit) is used when amounts are all positive; export as CSV first.
+- Goal pictures live in the browser's storage with everything else, so many large pictures can fill it. The app warns when saving fails. A browser allows about 5 MB.
+  A simulation of daily use (`tests/longGap.test.ts` covers the payday catch-up; the size figures below came from a one-off run) gave about 130 KB a year at 5 payments a day, so
+  ten years of normal use is under half the limit, but 15 payments a day passes it after about seven years. There is no archiving of old years yet; download a backup
+  from Settings and remove old payments before then.
 - Without sync, data lives only in one browser: download a JSON copy from Settings, and restore it there. With sync, see the limits listed under [Sync](#sync-between-devices-optional). The number of password rounds is fixed at 600,000 for every account; raising it later needs a versioned migration.
 - Reminders only show while the app is open or in the background; nothing can notify you with the app fully closed until there is a push server. (A push server is not part of sync.)
 - The service worker is registered only in a production build (`npm run build && npm start`). In `npm run dev` the app is not installable and not available offline, on purpose, so edits are never hidden behind a stale copy.

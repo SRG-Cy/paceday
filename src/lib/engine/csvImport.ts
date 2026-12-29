@@ -11,18 +11,31 @@ const EARLIEST = "2000-01-01";
 
 const DELIMS = [",", ";", "\t", "|"] as const;
 
-/** The separator used most on the first line, outside quotes. A one-column file counts as comma. */
+/**
+ * The separator a file uses. Each of the first 30 non-empty lines (separators inside quotes do not count) votes with how many times it holds a
+ * separator, and the one that appears the same number of times on the most lines wins, so a title line above the table, or commas inside the
+ * descriptions of a semicolon file, cannot change the answer. A tie goes to the separator used most on the first line. A one-column file counts as comma.
+ */
 export function sniffDelimiter(text: string): string {
   const t = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
-  const n: Record<string, number> = { ",": 0, ";": 0, "\t": 0, "|": 0 };
-  let q = false;
-  for (let i = 0; i < t.length; i++) {
+  const lines: Record<string, number>[] = [];
+  let cur: Record<string, number> = { ",": 0, ";": 0, "\t": 0, "|": 0 };
+  let q = false, any = false;
+  const end = () => { if (any) lines.push(cur); cur = { ",": 0, ";": 0, "\t": 0, "|": 0 }; any = false; };
+  for (let i = 0; i < t.length && lines.length < 30; i++) {
     const c = t[i];
-    if (c === '"') q = !q;
-    else if (!q && (c === "\n" || c === "\r")) break;
-    else if (!q && c in n) n[c]++;
+    if (c === '"') { q = !q; any = true; }
+    else if (!q && (c === "\n" || c === "\r")) end();
+    else { if (c.trim() || c === "\t") any = true; if (!q && c in cur) cur[c]++; }
   }
-  return DELIMS.reduce((best, d) => (n[d] > n[best] ? d : best), ",");
+  end();
+  const score = (d: string): number => {
+    const freq = new Map<number, number>();
+    for (const l of lines) if (l[d] > 0) freq.set(l[d], (freq.get(l[d]) ?? 0) + 1);
+    return Math.max(0, ...freq.values());
+  };
+  const first = lines[0] ?? { ",": 0 };
+  return DELIMS.reduce((best, d) => (score(d) > score(best) || (score(d) === score(best) && (first[d] ?? 0) > (first[best] ?? 0)) ? d : best), ",");
 }
 
 /** A forgiving CSV reader: BOM, CRLF/CR/LF, quoted cells with commas, quotes ("") and line breaks. Empty lines are dropped. */
@@ -116,10 +129,16 @@ const SYMBOL: Record<string, CurrencyCode> = { $: "USD", "€": "EUR", "₹": "I
 const FOREIGN_TEST = /[£¥₩₽₺₪฿₫₴₦₱]|\b(?:gbp|jpy|chf|cad|aud|cny|rmb|sek|nok|dkk|pln|brl|mxn|zar|sgd|hkd|nzd|aed|krw|thb|try|rub|czk|huf)\b/i;
 const FOREIGN_ALL = new RegExp(FOREIGN_TEST.source, "gi");
 
-/** "-4.50", "(4.50)", "4.50-", "€12,50", "USD 5", "₹1,00,000" -> sign, size and any currency the cell names. Null if it is not a nonzero amount. */
+/**
+ * "-4.50", "(4.50)", "4.50-", "4.50 DR", "2000.00 CR", "€12,50", "USD 5", "₹1,00,000", "1'234.50" -> sign, size and any currency the cell names.
+ * A DR (debit) or CR (credit) after the number decides the sign on its own: DR is money out, CR is money in. Null if it is not a nonzero amount.
+ */
 export function parseAmountCell(raw: string): AmountCell | null {
   let v = raw.replace(/[\u00a0\u202f]/g, " ").trim();
   if (!v) return null;
+  let marker: "debit" | "credit" | null = null;
+  const dc = v.match(/\s*(?<=[\d)\s])(dr|db|debit|cr|credit)\b\.?$/i);
+  if (dc && dc.index !== undefined && dc.index > 0) { marker = /^(dr|db|debit)$/i.test(dc[1]) ? "debit" : "credit"; v = v.slice(0, dc.index).trim(); }
   let negative = false;
   const paren = v.match(/^\((.*)\)$/);
   if (paren) { negative = true; v = paren[1].trim(); }
@@ -134,7 +153,9 @@ export function parseAmountCell(raw: string): AmountCell | null {
   if (/^[-−–]/.test(v)) { negative = !negative; v = v.slice(1).trim(); }
   else if (/[-−–]$/.test(v)) { negative = !negative; v = v.slice(0, -1).trim(); }
   else if (v.startsWith("+")) v = v.slice(1).trim();
+  v = v.replace(/^(\d{1,3})((?:['’]\d{3})+)(\.\d+)?$/, (_m, a: string, b: string, c?: string) => a + b.replace(/['’]/g, "") + (c ?? "")); // Swiss 1'234.50
   const n = parseAmount(v);
+  if (marker) negative = marker === "debit";
   return n === null ? null : { negative, value: n, currency, foreign };
 }
 
@@ -193,12 +214,34 @@ export interface Table {
   mapping: Mapping;
   dateOrder: DateOrder | "ambiguous";
   sign: SignMode;
+  /** lines above the column names that were not part of the table (account number, statement period …) and were left out */
+  titleLines: number;
 }
 
 export type AnalyzeResult = { ok: true; table: Table } | { ok: false; error: string };
 
 const looksLikeDate = (c: string) => parseDateCell(c, "dmy") !== null || parseDateCell(c, "mdy") !== null;
 const colWidth = (rows: string[][]) => rows.reduce((n, r) => Math.max(n, r.length), 0);
+
+const filled = (r: string[]) => r.filter((c) => c.trim()).length;
+const hasAmount = (r: string[]) => r.some((c) => /\d/.test(c) && parseAmountCell(c) !== null);
+const isPayment = (r: string[]) => r.some(looksLikeDate) && hasAmount(r);
+const looksLikeNames = (r: string[]) => filled(r) >= 2 && !r.some(looksLikeDate) && !hasAmount(r);
+const MAX_TITLE_LINES = 30;
+
+/**
+ * Many banks put a few lines above the table: the account number, the statement period, a balance. Find the first payment line. The line
+ * just above it is the column names if it has as many filled cells as a payment (a two-cell "Statement period, Dec 2026" is a title, not
+ * names), or if it is the very first line; anything above the names is a title line. With no column names, lines above the first payment
+ * are title lines only if each has fewer filled cells than a payment (so a payment with an unreadable amount is never dropped as a title).
+ */
+function countTitleLines(all: string[][]): number {
+  const d = all.findIndex(isPayment);
+  if (d < 1 || d > MAX_TITLE_LINES) return 0;
+  const need = filled(all[d]);
+  if (looksLikeNames(all[d - 1]) && (d === 1 || filled(all[d - 1]) >= need)) return d - 1;
+  return all.slice(0, d).every((r) => filled(r) < need) ? d : 0;
+}
 
 export function analyzeCsv(text: string): AnalyzeResult {
   if (text.length > MAX_IMPORT_BYTES) return { ok: false, error: "That file is too big (over 2 MB). Split it into smaller files." };
@@ -207,13 +250,15 @@ export function analyzeCsv(text: string): AnalyzeResult {
   const all = parseCsv(text, delimiter);
   if (all.length === 0) return { ok: false, error: "That file is empty." };
   if (all.length > MAX_IMPORT_ROWS + 1) return { ok: false, error: `That file has more than ${MAX_IMPORT_ROWS} rows. Split it into smaller files.` };
-  const width = colWidth(all);
+  const titleLines = countTitleLines(all);
+  const lines = all.slice(titleLines);
+  const width = colWidth(lines);
   if (width < 2) return { ok: false, error: "That does not look like a CSV table (I found one column)." };
-  const first = all[0];
+  const first = lines[0];
   // a title row has no date and no amount in it
   const hasHeader = !first.some((c) => looksLikeDate(c) || (parseAmountCell(c) !== null && /\d/.test(c)));
   const header = hasHeader ? Array.from({ length: width }, (_, i) => first[i] ?? "") : Array.from({ length: width }, (_, i) => `Column ${i + 1}`);
-  const rows = (hasHeader ? all.slice(1) : all).map((r) => Array.from({ length: width }, (_, i) => r[i] ?? ""));
+  const rows = (hasHeader ? lines.slice(1) : lines).map((r) => Array.from({ length: width }, (_, i) => r[i] ?? ""));
   if (rows.length === 0) return { ok: false, error: "That file has a header row but no payments." };
 
   const mapping = hasHeader ? detectColumns(header) : { date: -1, description: -1, amount: -1, debit: -1, credit: -1, category: -1, currency: -1, type: -1, status: -1 };
@@ -240,7 +285,7 @@ export function analyzeCsv(text: string): AnalyzeResult {
   if (mapping.amount >= 0) for (const c of col(mapping.amount)) { const a = parseAmountCell(c); if (a) { if (a.negative) neg++; else pos++; } }
   // banks write spending as negative, so a tie goes that way; a file with no negatives at all (our own export) reads positive as spending
   const sign: SignMode = neg > 0 && neg >= pos ? "negative-is-spending" : "positive-is-spending";
-  return { ok: true, table: { header, rows, hasHeader, delimiter, mapping, dateOrder, sign } };
+  return { ok: true, table: { header, rows, hasHeader, delimiter, mapping, dateOrder, sign, titleLines } };
 }
 
 /* ---------- 6. turning rows into payments ---------- */
@@ -283,7 +328,7 @@ export function draftRows(table: Table, st: Settings, ctx: Context): RowResult[]
   const cell = (r: string[], i: number) => (i >= 0 ? (r[i] ?? "") : "");
   const out: RowResult[] = [];
   table.rows.forEach((r, idx) => {
-    const line = idx + 1 + (table.hasHeader ? 1 : 0);
+    const line = idx + 1 + (table.hasHeader ? 1 : 0) + table.titleLines;
     const skip = (why: SkipReason): void => { out.push({ line, draft: null, skipped: why }); };
     const rawDate = cell(r, m.date);
     if (!rawDate.trim()) return skip("no date");

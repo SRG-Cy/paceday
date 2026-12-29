@@ -154,11 +154,14 @@ export function periodsPerYear(f: PlannerState["pay"]["frequency"]): number {
  * from the bank. Safe to call on every app start; does nothing if no payday has passed. Capped so an app
  * left closed for years cannot freeze the page.
  */
+/** The most paydays one catch-up will apply: 57 years of weekly pay. The loop stops at today, so this only matters after a very long gap. */
+const MAX_PAYDAYS_CAUGHT_UP = 3000;
+
 export function rollover(s: PlannerState, today: ISODate): PlannerState {
   if (s.lastRollover >= today) return s;
   const ppy = periodsPerYear(s.pay.frequency);
   const due: ISODate[] = [];
-  for (const d of paydaysAfter(s.pay, s.lastRollover, 240)) {
+  for (const d of paydaysAfter(s.pay, s.lastRollover, MAX_PAYDAYS_CAUGHT_UP)) {
     if (d > today) break;
     due.push(d);
   }
