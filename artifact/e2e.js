@@ -146,6 +146,8 @@ function standIn(cfg) {
   ({ p, ctx, errs } = await open({ failWrites: true })); await sample(p); await p.waitForTimeout(2600);
   const note = await p.locator("#pd-note").innerText();
   ok(/not saved yet/i.test(note) && !(await p.locator("#pd-note").isHidden()), `the top note says so (${note.slice(0, 70)}…)`);
+  const covers = await p.evaluate(() => { const n = document.getElementById("pd-note").getBoundingClientRect(); const h = document.querySelector("header").getBoundingClientRect(); return h.top < n.bottom - 1; });
+  ok(!covers, "the note does not cover the header");
   ok((await safe(p)).startsWith("$"), "the app keeps working meanwhile");
   await ctx.close();
 

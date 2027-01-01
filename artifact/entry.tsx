@@ -74,6 +74,7 @@ function note(text: string | null) {
   if (!el) return;
   el.textContent = text ?? "";
   el.hidden = !text;
+  document.body.style.paddingTop = text ? `${el.offsetHeight}px` : ""; // the note is fixed at the top: make room so it covers nothing
 }
 
 function failureScreen(reason: string, seed: Record<string, string>) {
