@@ -29,7 +29,8 @@
     "e2e:ai": "node e2e/ai.js",
     "ai:fake": "tsx scripts/fake-anthropic-server.ts 54398",
     "e2e:phone": "node e2e/phone.js",
-    "e2e:realworld": "node e2e/realworld.js"
+    "e2e:realworld": "node e2e/realworld.js",
+    "build:artifact": "node artifact/build.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -38,12 +39,14 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.25.12",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "fast-check": "^5.0.1",

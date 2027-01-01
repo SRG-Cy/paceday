@@ -11,6 +11,7 @@ import type { CurrencyCode, Frequency } from "@/lib/engine/types";
 import { checkAmount, checkDate } from "@/lib/engine/validate";
 import { sampleState } from "@/lib/seed/sample";
 import { useApp } from "@/lib/store/AppProvider";
+import { flushBeforeReload, IS_ARTIFACT, saveTextFile } from "@/lib/target";
 import { backupSummary, parseBackup } from "@/lib/store/backup";
 import type { PlannerState } from "@/lib/engine/types";
 import { STATE_KEY, RATES_KEY } from "@/lib/store/storage";
@@ -66,16 +67,15 @@ export default function Settings() {
     setSaved("Saved.");
   };
   const download = () => {
-    const blob = new Blob([JSON.stringify({ exportedOn: today, state: s }, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `paceday-${today}.json`; a.click(); URL.revokeObjectURL(a.href);
+    void saveTextFile(`paceday-${today}.json`, JSON.stringify({ exportedOn: today, state: s }, null, 2), "application/json");
   };
   const csv = () => {
-    const blob = new Blob([spendingCsv(s, toMajor)], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "spending.csv"; a.click(); URL.revokeObjectURL(a.href);
+    void saveTextFile("spending.csv", spendingCsv(s, toMajor), "text/csv;charset=utf-8");
   };
-  const reset = (kind: "sample" | "erase") => {
+  const reset = async (kind: "sample" | "erase") => {
     try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(RATES_KEY); } catch {}
-    if (kind === "sample") startFresh(sampleState(today)); else window.location.reload();
+    if (kind === "sample") startFresh(sampleState(today));
+    else { await flushBeforeReload(); window.location.reload(); }
     setConfirm(null);
   };
 
@@ -119,16 +119,16 @@ export default function Settings() {
         </form>
       </Card>
 
-      <ReminderSettings />
+      {!IS_ARTIFACT && <ReminderSettings />}
 
-      <InstallCard />
+      {!IS_ARTIFACT && <InstallCard />}
 
       <SyncCard />
 
       <AiSettingsCard />
 
       <Card title="Your data">
-        <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">Everything is saved on this device. Download a copy now and then.</p>
+        <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{IS_ARTIFACT ? "Your data is saved privately for you by Claude; a note at the top appears if that is not possible. Download a copy now and then." : "Everything is saved on this device. Download a copy now and then."}</p>
         <div className="flex flex-wrap gap-2"><Btn variant="ghost" onClick={download}>Download everything (JSON)</Btn><Btn variant="ghost" onClick={csv}>Export spending (CSV)</Btn></div>
         <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
           <Field label="Restore from a backup (JSON)"><input type="file" accept=".json,application/json" className={inputCls} onChange={pickBackup} /></Field>

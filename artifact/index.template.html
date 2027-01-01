@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full antialiased" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Paceday</title>
+<meta name="claude:search" content="Paceday is a personal budgeting planner built around payday. It shows one number, what you can safely spend each day until you are paid, after bills, goals and debts. It also tracks spending, budgets, bills, savings goals, debt payoff and monthly reports, and imports bank statements as CSV.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<style>
+/*__CSS__*/
+</style>
+<style>
+#root { display: contents; }
+#pd-note { position: fixed; z-index: 70; top: 0; left: 0; right: 0; padding: max(8px, env(safe-area-inset-top)) 14px 8px; font: 600 13px/1.4 system-ui, sans-serif;
+  text-align: center; background: #ffd98a; color: #1b1300; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+#pd-note[hidden] { display: none; }
+.pd-back { position: fixed; z-index: 80; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5,7,20,.7); }
+.pd-box { width: min(640px, 100%); max-height: 90vh; overflow: auto; border-radius: 20px; padding: 20px; background: var(--surface-b); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.pd-box h2, .pd-fail h1 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; }
+.pd-box p, .pd-fail p { margin: 0 0 12px; font-size: .95rem; line-height: 1.5; }
+.pd-box textarea { width: 100%; height: 40vh; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--field); color: var(--text); font: 13px/1.4 ui-monospace, monospace; }
+.pd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.pd-box button, .pd-fail button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: 700 .95rem system-ui, sans-serif; cursor: pointer; background: linear-gradient(145deg, var(--accent-hi), var(--accent)); color: var(--accent-ink); }
+.pd-box button.pd-ghost, .pd-fail button.pd-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.pd-box button:focus-visible, .pd-fail button:focus-visible, .pd-box textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pd-fail { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 520px; margin: 12vh auto 0; padding: 24px; }
+.pd-fail button { margin-top: 6px; }
+</style>
+</head>
+<body class="min-h-full flex flex-col">
+<div id="pd-note" role="status" hidden></div>
+<div id="root"><main class="flex-1 p-6" aria-busy="true" style="color:var(--text)">Loading…</main></div>
+<script>
+(function(){try{document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}catch(e){}})();
+</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

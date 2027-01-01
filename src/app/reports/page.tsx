@@ -6,6 +6,7 @@ import { monthBreakdown, monthlyReport, netWorth, rating } from "@/lib/engine/in
 import { spendingCsv } from "@/lib/engine/csv";
 import { toMajor } from "@/lib/currency/money";
 import { useApp } from "@/lib/store/AppProvider";
+import { saveTextFile } from "@/lib/target";
 import { useTheme } from "@/components/useTheme";
 import { AiAskCard } from "@/components/AiHelpers";
 
@@ -32,8 +33,7 @@ export default function Reports() {
   const pct = (x: number | null) => (x === null ? "–" : `${Math.round(x * 100)}%`);
 
   const download = () => {
-    const blob = new Blob([spendingCsv(s, toMajor)], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "spending.csv"; a.click(); URL.revokeObjectURL(a.href);
+    void saveTextFile("spending.csv", spendingCsv(s, toMajor), "text/csv;charset=utf-8");
   };
 
   return (

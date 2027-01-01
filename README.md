@@ -122,6 +122,18 @@ returns is run, opened as a link, or saved without your click.
 rules a browser enforces. **Not tested:** the real Anthropic API (this was built without access to it, so request and reply shapes follow its documentation, and the model
 names come from its documentation, not a live check), answer quality, real costs, Safari, Firefox, real phones and screen readers.
 
+## Use it inside Claude (single-file web app)
+
+`npm run build:artifact` writes one self-contained page, `artifact/dist/index.html`, that runs inside Claude's artifact viewer, so it can be opened from a claude.ai link with nothing to host. It is the same app with these differences:
+
+- **Pages are chosen by the URL hash** (`#bills`, `#reports`, ...), because the viewer passes only a plain `#name` on to the address.
+- **Your data is saved to Claude's `db`**, in your own private area (`data/users/<your id>/`), so it follows you between devices. It is split into 60,000-character chunks, because one document holds at most 256 KiB; a new save writes new chunks first and the small "meta" document last, so a reader never sees half of each. Reading waits for a confirmed answer, and if none comes the app shows a retry screen instead of starting empty, so it can never overwrite real data with nothing. If `db` is not available the page falls back to the browser's own storage (with a note at the top), and then to memory only (with a note).
+- **Exchange rates** start from a saved copy (`artifact/rates-snapshot.json`, refreshed with `npx tsx artifact/refresh-rates.ts`) and are labelled "offline, last known", because the viewer blocks requests to other sites. Type your own rate in Settings for something newer.
+- **Downloads** go through Claude's download prompt; if that is not available a copy-it box appears.
+- **Left out:** the install prompt, offline mode, notification reminders, online sync and the AI helpers (all of them need things the viewer does not allow).
+
+`node artifact/e2e.js` runs 59 browser checks of this build against a stand-in for Claude's services.
+
 ## Open source release checklist
 
 Done:

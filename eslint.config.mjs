@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // plain Node scripts that drive a browser or generate test data
     "e2e/**",
     "scripts/**",
+    "artifact/e2e.js",
+    "artifact/dist/**",
   ]),
 ]);
 

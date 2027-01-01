@@ -42,3 +42,6 @@ next-env.d.ts
 .oracle-cases.json
 
 !.env.example
+
+# artifact build output
+/artifact/dist/

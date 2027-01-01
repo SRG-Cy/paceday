@@ -1,0 +1,11 @@
+{
+  "base": "USD",
+  "asOf": "2026-12-31",
+  "fetchedAt": 1798804507516,
+  "rates": {
+    "USD": 1,
+    "EUR": 0.94473,
+    "INR": 93.53
+  },
+  "source": "frankfurter"
+}

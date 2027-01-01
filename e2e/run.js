@@ -58,7 +58,7 @@ const safe = async (p) => (await p.getByTestId("safe").innerText()).trim();
     ok(!(await text(p)).includes("Mobile plan"), "a paid bill leaves the bills list"); await ctx.close(); }
   { const { ctx, p } = await fresh(); await sample(p); await p.goto(BASE + "/bills"); await p.getByText("of bills left").waitFor();
     ok((await text(p)).includes("$190 of bills left. Your balance covers them"), "bills page summary");
-    ok(!/Mobile plan.{0,30}Feb/.test(await text(p)) && (await text(p)).includes("After payday ("), "only this and the next pay period are listed");
+    { const t = await text(p); ok(((t.match(/Mobile plan/g) || []).length === 2) && t.includes("After payday ("), "only this and the next pay period are listed (the monthly bill shows twice, not three times, whatever today's month is)"); }
     const form = async (n, a, d) => { await p.getByLabel("Bill name").fill(n); await p.getByLabel(/^Amount/).fill(a); await p.getByLabel("Due date").fill(d); await p.getByRole("button", { name: "Add bill" }).click(); };
     const future = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
     await form("", "", future); ok((await text(p)).includes("Give it a name") && (await text(p)).includes("above zero"), "empty bill rejected");
